@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when referring to the paper or its Lean verification."
+type: software
+title: "Lean 4 verification of Strict Stability of Two Nonnegative Rational Matrices in Fixed Dimension"
+authors:
+  - family-names: Li
+    given-names: Zecheng
+    affiliation: "China University of Geosciences (Beijing)"
+    email: li_zecheng@email.cugb.edu.cn
+repository-code: "https://github.com/lang1lang1/jsr_independent"
+preferred-citation:
+  type: generic
+  status: preprint
+  title: "Strict Stability of Two Nonnegative Rational Matrices in Fixed Dimension"
+  authors:
+    - family-names: Li
+      given-names: Zecheng
+      affiliation: "China University of Geosciences (Beijing)"
+  year: 2026
+  url: "https://github.com/lang1lang1/jsr_independent/blob/main/paper/main.pdf"

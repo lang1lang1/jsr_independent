@@ -1,0 +1,13 @@
+[submission]
+problems = ["OP-00162"]
+
+[lean]
+toolchain = "leanprover/lean4:v4.35.0"
+entry_modules = ["StrictStability"]
+
+[[statements]]
+label = "Negative answer to OP-00162"
+lean = "StrictStability.not_OP00162"
+latex = "No algorithm decides whether the joint spectral radius is strictly less than one on every finite nonempty list of rational square matrices of common positive order."
+problem = "OP-00162"
+claim = "disproof"

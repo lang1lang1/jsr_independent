@@ -1,0 +1,1278 @@
+\newcommand{\runningtitle}{Strict stability of two nonnegative rational matrices}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.32in,textheight=9.08in,centering,headheight=14pt,headsep=15pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\definecolor{ink}{HTML}{123C58}
+\definecolor{accent}{HTML}{98601A}
+\definecolor{pale}{HTML}{EEF4F6}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape \runningtitle}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\usepackage[unicode,colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered]{hyperref}
+
+\newcommand{\jsr}{\widehat\rho}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\DeclareMathOperator{\tr}{tr}\DeclareMathOperator{\rank}{rank}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Sym}{Sym}\DeclareMathOperator{\supp}{supp}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.2em}\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{.9}\renewcommand{\bottomfraction}{.8}\renewcommand{\textfraction}{.12}
+\hypersetup{pdftitle={Strict Stability of Two Nonnegative Rational Matrices in Fixed Dimension},
+  pdfauthor={Zecheng Li}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Strict Stability of Two Nonnegative Rational\\[4pt]
+Matrices in Fixed Dimension\par}
+\vspace{9pt}
+{\large Zecheng Li\par}
+\vspace{3pt}
+{\small China University of Geosciences (Beijing)\par
+\href{mailto:li_zecheng@email.cugb.edu.cn}{\nolinkurl{li_zecheng@email.cugb.edu.cn}}\par}
+\end{center}
+\begin{abstract}
+For fixed rational matrices $A,B,C$ it is undecidable, given a positive
+dyadic rational $t\le 1/2$, whether all switching laws for $A,B+tC$ are
+stable. Both generators are nonnegative and nilpotent, and every periodic
+switching law is stable. We encode a computation in the successive fold
+directions of paperfolding sequences. A threshold at level $n$ produces
+one mark every $4^n$ steps. A five-dimensional linear map tests this
+spacing by an exact squared error. Factoring the map into two nonnegative
+affine steps leaves a single scalar input.
+\end{abstract}
+
+\section{The decision problem}
+For a finite nonempty family $\mathcal A$ of square matrices of like order,
+write words in time order, so $A_w=A_{i_l}\cdots A_{i_1}$ for
+$w=i_1\cdots i_l$ and $A_\varnothing=I$. Write $\rho$ for the ordinary
+spectral radius and fix an operator norm. The joint spectral radius of Rota and Strang
+\cite{RotaStrang} is
+\begin{equation}\label{eq:jsr}
+ \jsr(\mathcal A)=\lim_{l\to\infty}\max_{|w|=l}\norm{A_w}^{1/l}
+               =\inf_{l\ge1}\max_{|w|=l}\norm{A_w}^{1/l} .
+\end{equation}
+The equality follows by submultiplicativity, and all norms in a fixed
+dimension are equivalent. We call the family \emph{strictly stable} if
+$\jsr<1$, and \emph{critical} if $\jsr=1$. A product is \emph{strictly
+Schur} if its spectral radius is less than one. Strict stability is
+equivalent to convergence to zero along every switching law for every
+initial vector. Indeed, convergence on a basis gives every infinite word
+a prefix of operator norm below $1/2$. Finitely many such prefix cylinders
+cover the compact word space. Cutting successive suffixes at one of these
+prefixes gives exponential decay, since the cuts have bounded length.
+The reverse follows directly from \eqref{eq:jsr}.
+
+Put $\N=\{0,1,\ldots\}$. A dyadic rational has denominator a power of two.
+A set is co-enumerable if a program lists its complement. A decision
+problem is $\Sigma^0_1$-complete if its positive instances are computably
+enumerable and every computably enumerable set reduces to it by a
+computable many-one reduction. Matrix inequalities are entrywise.
+
+\begin{theorem}\label{thm:direct}
+Given an enumerator of the complement of $S\subseteq\N_{>0}$ one can effectively construct
+rational square matrices $A,B,C$ of a common order and a positive integer $h$
+such that, throughout $0\le t\le1/2$,
+\[
+ A\ge0,\qquad B+tC\ge0,\qquad A^h=(B+tC)^2=0 .
+\]
+All products at fixed $t$ have a common bound independent of $t$ and
+every nonempty product is strictly Schur. Moreover,
+\[
+ \{t:\jsr(A,B+tC)=1,\ 0\le t\le1/2\}
+        =\{0\}\cup\{2^{-4^n}:n\in S\}.
+\]
+For one fixed choice of $A,B,C$, strict stability on positive dyadic
+inputs is $\Sigma^0_1$-complete in every rational interval $(0,\delta]$
+with $0<\delta\le1/2$.
+\end{theorem}
+
+The question of stability by dimension and number of generators goes
+back to Blondel and Tsitsiklis \cite[\S3, Open Problem~2]{BT99}.
+In Theorem~\ref{thm:direct}, the order and both matrix formulas are fixed
+before the dyadic input is supplied. A finite-word identity reveals the
+binary hierarchy of paperfolding sequences. Intervals in a row of the
+computation table represent individual tape cells, and the first marked
+level determines the input.
+
+For a product-bounded family call a two-sided sequence \emph{extremal}
+if the norms of all its finite factors have a common positive lower bound.
+Call it \emph{recurrent} if every factor recurs arbitrarily far to the
+right, and \emph{uniformly recurrent} if occurrences have bounded gaps
+throughout the sequence. Our source of nonperiodic extremal sequences is
+the family $\mathcal P$ of all paperfoldings with arbitrary successive
+fold directions and translations, defined in Section~\ref{sec:folding}.
+
+\begin{theorem}[Rational paperfolding pairs]\label{thm:fold}
+There is a rational pair of order $126$ and a positive rational pair of
+order $1764$, both with positive determinants and joint spectral radius
+one. For each pair all products are bounded and all nonempty products
+are strictly Schur. The recurrent extremal sequences are precisely
+$\mathcal P$, with a common lower bound for the norms of all factors of
+all members of $\mathcal P$.
+\end{theorem}
+
+The pairs in Theorem~\ref{thm:fold} disprove the rational finiteness
+conjecture \cite{LagariasWang,JungersBlondel}. No nonempty word $w$
+attains the joint radius as $\rho(A_w)^{1/|w|}$. A positive matrix has
+all its entries strictly positive.
+
+\begin{lemma}\label{lem:witness}
+Suppose all products have norm at most $D\ge1$. At joint spectral radius
+one there exists a uniformly recurrent two-sided sequence on which every
+factor has norm at least $D^{-2}$. The same holds with any repeated
+finite pattern of allowed letter sets if the alphabet of full periods
+is critical. Conversely, a positive lower bound along arbitrarily many
+complete periods implies criticality under the product bound.
+\end{lemma}
+\begin{proof}
+At every length in full periods some product has norm at least one by
+\eqref{eq:jsr}. Each subproduct has norm at least $D^{-2}$ by removing
+the two ends. Center these words, retain the phase in the pattern and
+pass to a two-sided limit. The closed shift-invariant set satisfying the
+same bounds and phase rules has a minimal nonempty compact invariant
+subset, by intersection of nested compact sets. Every cylinder meeting
+this subset has translates covering it by minimality. A finite subcover
+gives bounded gaps. The converse follows from exponential decay below one.
+\end{proof}
+
+For tensor products we use a norm multiplicative on elementary tensors
+of operators, for example the Euclidean operator norm. A common lower
+bound for a tensor product with bounded factors implies one for each
+factor. When a letter emits a nonempty word of bounded length, uniform
+recurrence passes to the concatenation by following a finite emitting
+block and a fixed offset in it. A lower bound on products at letter
+boundaries passes to arbitrary factors by extending both ends and using
+the common upper bound. These observations will apply to every track.
+\section{Paperfolding extremal sequences}\label{sec:folding}
+
+The basic difficulty in Theorem~\ref{thm:fold} is to enforce a condition at
+infinitely many scales with two finite matrices. We arrange that removing an
+alternating half of a word squares a small parameter in a matrix entry.
+A local estimate will force precisely such a half to be present at every
+scale of a recurrent extremal sequence.
+
+Write $v=v_2$ on the $2$-adic integers $\Z_2$, with $v(0)=\infty$.
+We use $2$-adic integers as compatible residues modulo the powers of two.
+On odd units let $\chi(1)=1$ and $\chi(3)=-1$ according to the residue
+modulo four. For directions $\sigma\in\{\pm1\}^{\N}$ put
+\begin{equation}\label{eq:fold-definition}
+ D_\sigma(u)=\sigma_{v(u)}\chi\big(u/2^{v(u)}\big)\quad(u\ne0),
+ \qquad x_i=D_\sigma(i+\theta)\quad(i\in\Z).
+\end{equation}
+The family $\mathcal P$ consists of these sequences for all $\sigma$ and
+$\theta\in\Z_2$, with either sign allowed at a zero argument. For background
+on paperfolding and on the periodic structure of Toeplitz sequences see
+\cite{Shallit,Downarowicz}. On the class where $i+\theta$ is odd the signs
+alternate. Removing that class leaves the same rule with the first direction
+deleted. Every factor recurs along an arithmetic progression of power-of-two
+step, since finitely many low bits determine its signs. If it contains the
+zero argument, first translate by $2^j u$ with $j$ large and $u$ odd, choosing
+$\chi(u)$ to reproduce the exceptional sign. The other signs are unchanged.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=.77cm,y=.60cm, every node/.style={font=\small},>=Latex]
+\foreach \i in {1,...,15} {\node[font=\scriptsize,text=black!65] at (\i,1) {\i};}
+\node[anchor=east] at (0,1) {$u$};
+\foreach \r/\name in {0/{x},1/{y},2/{z},3/{}} {\draw[black!18] (.45,-\r-.48)--(15.55,-\r-.48);}
+\foreach \r/\step/\len in {0/1/15,1/2/7,2/4/3,3/8/1}{
+ \node[anchor=east] at (0,-\r) {$2^{\r}\mid u$};
+ \foreach \i in {1,...,\len}{
+  \pgfmathtruncatemacro{\j}{\step*\i}
+  \ifodd\i
+    \fill[ink!11] (\j-.33,-\r-.39) rectangle (\j+.33,-\r+.39);
+    \pgfmathtruncatemacro{\remd}{mod(\i,4)}
+    \ifnum\remd=1 \node[text=ink] at (\j,-\r) {$+$};\else \node[text=ink] at (\j,-\r) {$-$};\fi
+  \else
+    \draw[->,black!42] (\j,-\r-.24)--(\j,-\r-.60);
+    \node at (\j,-\r) {\scriptsize$\circ$};
+  \fi
+ }}
+\end{tikzpicture}
+\caption{Successive folds for $1\le u\le15$ with every direction positive.
+Each row assigns alternating signs to its shaded positions. The open circles
+pass to the next row, where their arguments are divided by two.}
+\label{fig:folding}
+\end{figure}
+
+\subsection{A finite-word identity}
+
+Let $0<s\le2^{-200}$ and $r=\sqrt{s}$. Each construction uses $A(z)=1+z$
+and one other rational function $G_s(z)$. Denote the two choices by $-$
+(signed) and $+$ (positive). Write $\omega=(-1+\sqrt{-3})/2$,
+$\alpha=(-1+\sqrt{-11})/2$ and $W(z)=1+\omega z$. Set
+\[
+ G_s^-(z)=\frac{W(z)^2 A(s^2z)^7W(s^2z)}{A(z)W(z^3)^3},
+ \qquad G_s^+(z)=\frac{(1-z+z^2)A(s^2z)^5}{H_{11}(z)},
+\]
+where $H_{11}(z)=\sum_{j=0}^{10}h_j z^j$ has coefficients
+\begin{align*}
+ (h_0,\ldots,h_5)&=(1,-\alpha,-2-\alpha,-2+\alpha,2+2\alpha,4),\\
+ (h_6,\ldots,h_{10})&=(-2\alpha,-3-\alpha,-1+\alpha,1+\alpha,1).
+\end{align*}
+The key identity for each $g_s=A,G_s^-,G_s^+$ is
+\begin{equation}\label{eq:fold-square}
+ g_s(z)g_s(-z)=\overline{g_{s^2}}(-z^2),
+\end{equation}
+where the bar acts on coefficients. This follows factor by factor from
+$\omega^2+\omega+1=0$ and $\alpha^2+\alpha+3=0$. For $H_{11}$ one can
+multiply its displayed coefficients to obtain
+$H_{11}(z)H_{11}(-z)=\overline{H_{11}}(-z^2)$.
+
+Write $g_s=N_s/H=\sum_{j\ge0}c_j(s)z^j$, with both constant terms one.
+Put $e=e_1$ in dimension
+$d=\max(2\deg N_s,2\deg H+1)$.
+Define $b$ and $C$ by the following entries, with all others zero,
+\[
+ b_{2j+1}=[z^j]H,\qquad C_{i,i+1}=1,\qquad C_{2j,1}=-[z^j]N_s\quad(j\ge1
+ \text{ in the last formula}).
+\]
+With $L=I+(b-e)e^T$, define
+\[
+ T_x(g_s)=L^{-1}(be^T+xrC)L,\qquad x=\pm1.
+\]
+The orders for $A$ and either $G_s$ are $2$ and $21$. Expansion along the
+last $d-1$ columns gives determinants $r^2$ and $r^{20}$, respectively.
+
+For a finite word let $F_i=e^TT_{x_i}\cdots T_{x_1}e$, including $F_0=1$.
+Solving $(I-rzC)w=b$ from the last row up gives
+$e^Tw=H(sz^2)/N_s(sz^2)$. To see the effect of signs, multiply the state
+before the change of basis by $p_i=x_1\cdots x_i$. It now obeys
+$w_i=rCw_{i-1}+x_i b e^Tw_{i-1}$ with $w_0=b$ and $e^Tw_i=p_iF_i=:z_i$.
+Thus, with $(Sf)_i=f_{i-1}$, negative indices zero, $X=\diag(x_i)$ and
+$\delta$ the unit sequence at zero, the resolvent gives
+$g_s(sS^2)z=\delta+XSz$. Equating coefficients and multiplying by $p_i$ yields
+\begin{equation}\label{eq:fold-recurrence}
+ F_i=F_{i-1}-\sum_{1\le j\le i/2}s^jc_j(s)
+             (x_{i-2j+1}\cdots x_i)F_{i-2j}.
+\end{equation}
+This sums over disjoint even-length intervals, each of length $2j$ carrying
+weight $-s^jc_j(s)$ times its sign product. In particular $F$ is unchanged
+by reversing the word.
+
+\begin{lemma}\label{lem:fold-decimation}
+If $x_{2j+1}=\varepsilon(-1)^j$ and $x_{2j}=y_j$, then for every $m\ge0$,
+\begin{equation}\label{eq:fold-decimation}
+ F_{2m+1}(x;s)=\overline{F_m(y;s^2)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $E_j=z_{2j}$, $O_j=z_{2j+1}$, $Y=\diag(y_j)$ and $J=\diag((-1)^j)$.
+With $S$ now the shift on the coarse indices,
+\[
+ g_s(sS)E=\delta+YSO,\qquad g_s(sS)O=\varepsilon JE.
+\]
+As $SJ=-JS$, eliminating $E$ by \eqref{eq:fold-square} gives
+$\overline{g_{s^2}}(-s^2S^2)O=\varepsilon\delta+\varepsilon JYSO$.
+Write $O_j=q_j u_j$ with $q_j=\prod_{h=0}^j\varepsilon(-1)^h$.
+Since $q_{j+2}=-q_j$ and $q_j/q_{j-1}=\varepsilon(-1)^j$ for $j\ge1$,
+we obtain $\overline{g_{s^2}}(s^2S^2)u=\delta+YSu$. Removing the prefix
+signs proves the identity. All computations at a fixed index are finite.
+\end{proof}
+
+\subsection{From an entry to a local loss}
+
+We need bounds independent of word length, even when an error occurs only
+once in a very long period. Use the series norm
+$\|f\|_* =\sum_m |[s^m]f|256^{-m}$. In each kernel the coefficients of
+$N_0,H$ have moduli at most two and four. Long division bounds
+$|[z^j]g_0|$ by $8^j$, since $2+4\sum_{l<j}8^l\le8^j$ for $j\ge1$.
+The moving factor has coefficients of modulus at most $8^j$ in $s^2z$,
+so $\|c_j\|_*\le(j+1)8^j\le16^j$. By \eqref{eq:fold-recurrence},
+\begin{equation}\label{eq:fold-ratios}
+ D_i:=1-\frac{F_i}{F_{i-1}}=
+ \sum_{1\le j\le i/2}s^jc_j(s)(x_{i-2j+1}\cdots x_i)
+                \prod_{l=1}^{2j-1}(1-D_{i-l})^{-1}.
+\end{equation}
+Bounding each inverse by two gives inductively
+$\|D_i\|_*\le\frac12\sum_{j\ge1}(64/256)^j=1/6$ and hence
+$\|{-}\log(1-D_i)\|_*\le1/5$. These convergent series justify the divisions.
+At order $m$ the last $2m$ signs suffice, since a term shifted by at most
+$2j-1$ is needed only through order $m-j$. On a two-sided sequence let
+$L_g(i)$ be the resulting series for $-\log(1-D_i)$ using these stabilized
+coefficients.
+
+Write $F_g(I)$ for the entry on an interval $I$. Deleting one letter at
+either end changes $\log|F_g(I)|$ by at most $h(s)=\sum_{m\ge1}(256s)^m$,
+by the ratio bound and reversal. With $P=ee^T$ we have
+$T_x=P+R_x$, $\|R_x\|_\infty\le100r$. Indeed $\|L^{\pm1}\|_\infty\le5$
+and $\|C\|_\infty\le4$ since the coefficients of $N_s$ have modulus below
+three. For a nonempty product $U$, write
+$U=PUP+(I-P)U+PU(I-P)$. Each of the last two terms is bounded by $100r$
+times the norm of the product with the corresponding end removed. Induction
+using $400re^{h(s)}<1$ proves
+\begin{equation}\label{eq:fold-norm}
+ |F_g(I)|\le\|U\|_\infty\le2|F_g(I)|.
+\end{equation}
+
+For the two choices of $G_s$ put $a_-=4$, $a_+=3$. Suppressing the row
+index, define
+\[
+ B(I)=|F_A(I)|^a|F_G(I)|^2,\qquad
+ \mathcal L_i=a L_A(i)+2\Re L_G(i)=\sum_{m\ge1}s^m L_m(i).
+\]
+Both the finite and the stabilized coefficients have $|L_m|\le2\cdot256^m$.
+Only the first $2m$ terms of an interval can differ at order $m$, so
+\begin{equation}\label{eq:fold-end}
+ \left|\sum_{i\in I}\mathcal L_i+\log B(I)\right|
+ \le\sum_{m\ge1}8m(256s)^m.
+\end{equation}
+Write $P_i=\sum_{m=1}^4s^m L_m(i)$ and $R_i=\mathcal L_i-P_i$.
+The same sum starting at $m=5$ is below $Hs^5$, $H=2^{46}$. It bounds
+both $|R_i|$ and the difference of the two sums of $R_i$ on any interval
+where two sequences agree. In particular this last bound is independent
+of the interval length.
+
+\subsection{What eight signs detect}
+
+In a window $x_0\ldots x_7$ let $d_i=\one_{\{x_i=x_{i+2}\}}$ for
+$0\le i\le5$. Call the window \emph{good} if the three $d$'s of one parity
+are zero and those of the other parity include both zero and one. For
+example $d=010100$ is good and $d=010101$ is bad. In an all-good sequence
+the gaps between successive ones of $d$ are at most six and cannot be
+odd. Thus all ones have the same parity, and the opposite parity of $x$
+alternates.
+
+\begin{lemma}\label{lem:fold-fourth}
+On any period with $l$ bad windows, counted with multiplicity,
+$\sum P_i\ge 2s^4l$. The sum is zero on every all-good period.
+\end{lemma}
+\begin{proof}
+At the last letter of the window we have $L_1=0$ and
+$L_2=c(2d_4d_5+d_5-d_4)$. When $d$ has no adjacent ones, we have
+\begin{align*}
+ L_3&=b x_6x_7(d_4+d_5),\\
+ L_4&=c+\sum_{j=0}^5 u_jd_j+(v_0d_0+v_1d_1+v_2d_2)(d_4+d_5)+v_3d_3d_5,
+\end{align*}
+with the following coefficients.
+\[
+\begin{array}{c|rr|r|r|r}
+ &c&b&(u_0,\ldots,u_5)&(v_0,\ldots,v_3)&\lambda\\ \hline
+ -&6&42&(-12,6,-30,18,130,-148)&(24,-12,60,-36)&4\\
+ +&2&34&(-6,4,-14,10,68,-74)&(12,-8,28,-20)&6
+\end{array}
+\]
+Here are details for checking the finite expansion. Modulo $z^5$ the two
+$G_0$ coefficient lists are $(1,-1+2\omega,-3\omega,0,6+6\omega)$ and
+$(1,-1+\alpha,-\alpha,0,2+\alpha)$. Only the linear terms of the moving
+factors in $s^2z$ enter, with coefficients $7+\omega$ and $5$. For the
+window and its seven-letter prefix compute $F=\sum f_ms^m$ from
+\eqref{eq:fold-recurrence} modulo $s^5$. The coefficients of $-sF'/F$ are
+$ b_m=-mf_m-\sum_{j=1}^{m-1}f_j b_{m-j}$ for $1\le m\le4$.
+Subtract the prefix values from the window values, divide by $m$, and take
+the indicated linear combination. This gives the formulas above, using
+$2\Re(x+y\omega)=2\Re(x+y\alpha)=2x-y$ for real $x,y$.
+The accompanying calculation checks all $2^8$ substitutions in both
+quadratic rings using integer arithmetic.
+
+On a period of length $p$ without adjacent ones, the second-order sum
+vanishes. Each $d_i=1$ contributes twice to the cubic sum, with factor
+$x_{i+2}(x_{i+1}+x_{i+3})=0$. With $N=\sum_i d_i$ and
+$N_j=\sum_i d_id_{i+j}$, the fourth-order sum divided by $c$ is
+\[
+ p-6N+4N_2+(4+\lambda)N_3+2N_4+\lambda N_5.
+\]
+For $N=0$ this is $p$. Otherwise let $n_k$ count gaps of length $k$ between
+successive ones per period, and $n_{jk}$ count successive gaps $j,k$ in
+the periodic extension. Since each gap is at least two, distances four and
+five can span at most two gaps. The expression becomes
+\[
+ (1+\lambda)n_3+(\lambda-1)n_5+
+ \sum_{k\ge7}(k-6)n_k+2n_{22}+\lambda(n_{23}+n_{32}).
+\]
+A six-bit window meeting both parities of ones crosses a gap three or
+five, giving at most $3n_3+n_5$ windows. Empty windows contribute the
+long-gap sum, and three ones on one parity occur in at most $2n_{22}$
+windows. These cover all bad windows. Each positive summand also forces a
+bad window, proving the assertion in this case.
+
+For general periods, use the directed graph with seven-letter vertices
+and eight-letter edges from prefix to suffix. Split the closed walk into
+simple cycles, each of length at most $128$. On a cycle with adjacent ones
+the second-order sum is at least $2c\ge4$, and the combined cubic and
+quartic contributions have modulus at most
+$256((256s)^3+(256s)^4)\le s^2$. This gives the required bound on such a
+cycle. The preceding argument applies to all the others.
+\end{proof}
+
+\subsection{All orders and all scales}
+
+We prove by strong induction on the period length $p$, simultaneously for
+all $0<s\le2^{-200}$, that the loss of every period is positive and
+\begin{equation}\label{eq:fold-period}
+                     \sum_{i=1}^p\mathcal L_i\ge s^4 l .
+\end{equation}
+The key observation is that any all-good period of length $q<2p$ has
+positive loss under the induction hypothesis. Indeed, the ones of $d$
+are nonempty and confined to one parity, so $q$ is even. Place the
+alternating signs at odd positions. Apply \eqref{eq:fold-decimation} to
+$q m+1$ letters and \eqref{eq:fold-end} on both scales. Dividing by $m$
+and letting $m\to\infty$ identifies the total loss with that of the
+retained period of length $q/2<p$ at $s^2$. This settles $l=0$.
+
+Suppose $l>0$. Each good edge in the seven-letter graph belongs to an
+all-good cycle. Repeat its six $d$-bits and recover the signs by
+$x_{i+2}=(2d_i-1)x_i$. They return after at most two such repeats.
+Thus any run of good edges lies in one strongly connected component.
+If its length is at least $128$, append a shortest path of at most $127$
+good edges to close it. The length is at most $p-1+127<2p$. On this
+cycle the quartic approximation sums to zero by Lemma~\ref{lem:fold-fourth},
+so the tails $R_i$ have positive sum. Removing the added edges costs at
+most $127Hs^5$ and changing back to the original past costs at most
+$Hs^5$ on the whole run. Shorter runs cost at most $127Hs^5$ directly.
+With at most $l$ runs and a cost of $Hs^5$ per bad edge, the total loss
+is at least $(2s^4-129Hs^5)l\ge s^4l>0$. This argument includes $p=1$.
+
+Periodizing any finite word now bounds $B(I)$ above by a common constant
+by \eqref{eq:fold-end}. On a recurrent sequence with $B(I)$ bounded away
+from zero, any bad window would occur arbitrarily many times in long
+segments. Periodizing a segment keeps its interior occurrences, contradicting
+\eqref{eq:fold-period} and \eqref{eq:fold-end}. Thus one parity alternates.
+Every factor of the retained half can be flanked by alternating signs, so
+\eqref{eq:fold-decimation} passes the same lower bound to the next scale.
+The retained half is recurrent. Indeed, extend a fine-scale occurrence of
+any coarse factor to include a witness $d_i=1$. Every recurrence of the
+extension shifts it by an even number of positions. Repeating the argument
+leaves nested residue classes modulo $2^j$, determining $-\theta$. Each
+removed class alternates and fixes the corresponding $\sigma_j$ in
+\eqref{eq:fold-definition}. At most one site survives every removal.
+
+Conversely, in a paperfolding factor trim at most one letter at each end
+to put both ends on the alternating parity. Decimation at most halves the
+remaining length. Since $F$ is one on words of length zero or one,
+\[
+ \big|\log|F_g(I)|\big|\le 2\sum_{j\ge0}h(s^{2^j})<1/100.
+\]
+This is uniform in the factor and all directions.
+
+\subsection{The two rational representations}
+
+Take $r=2^{-k}$, $k\ge100$, and $s=r^2$. Before rational changes of
+coordinates, take
+\begin{align*}
+ V_x&=\Sym^2 T_x(A)\otimes T_x(G_s^-),\\
+ U_x&=\Sym^3 T_x(A)\otimes
+      \big[Z\mapsto T_x(G_s^+)Z T_x(G_s^+)^*\big],\quad Z=Z^*\in\C^{21\times21}.
+\end{align*}
+The second tensor product is over the reals. In the inherited Euclidean
+norm the symmetric power raises the operator norm to the corresponding
+power, by testing a pure power of a maximizing right singular vector. In
+the Frobenius norm the Hermitian action squares the operator norm by the
+same vector's rank-one outer product. Hence \eqref{eq:fold-norm} and fixed
+norm equivalence give $\|V_I\|^2\asymp B_-(I)$ and
+$\|U_I\|\asymp B_+(I)$ with constants independent of the word. This proves
+boundedness and the asserted recurrent characterization. The uniform lower
+bound on paperfolding factors gives joint spectral radius one. Applying
+\eqref{eq:fold-end} to repetitions of a word and taking roots identifies
+its total periodic loss with $-2\log\rho(V_I)$ or $-\log\rho(U_I)$,
+respectively, proving strict Schur stability of every nonempty product.
+
+The complex dimension of $V_x$ is $3\cdot21=63$. Replacing $a+b\omega$ by
+$\left(\begin{smallmatrix}a&-b\\b&a-b\end{smallmatrix}\right)$ gives order
+$126$ over $\Q$. Complexifying yields the direct sum with the conjugate,
+preserving the spectral radius. The same operation can be performed once
+after tensoring $b$ tracks, giving order $2\cdot63^b$.
+The determinant of $V_x$ is $r^{6\cdot21+20\cdot3}=r^{186}$ and that of
+the rational matrix is $r^{372}$.
+
+For $U_x$, of order $4\cdot21^2=1764$, take as symmetric basis the sums
+over distinct permutations of each tensor monomial. On the Hermitian
+space take $E_{ii}$ and, for $i<j$, the matrices $E_{ij}+E_{ji}$ and
+$\sqrt{-11}(E_{ij}-E_{ji})$. These coordinates are rational because
+$a+b\alpha=(a-b/2)+(b/2)\sqrt{-11}$. The symmetric cube has determinant
+$r^{12}$, and complexifying the Hermitian action gives the tensor with
+the conjugate. Thus $\det U_x=r^{12\cdot441+4\cdot42\cdot20}=r^{8652}$.
+
+Order both bases with the first pure power and first diagonal unit first.
+The symmetric basis embedding and coordinate extraction have maximum row
+sum one. In the Hermitian basis the embedding has norm below five and
+coordinate extraction has norm at most one. Expanding the five factors
+about $ee^T$ gives $\|U_x-E_{11}\|_\infty\le5((1+100r)^5-1)$.
+In dimension $d=1764$ let $S$ have first column $\one$ and other columns
+$e_j-e_1$. Its inverse takes the mean in the first coordinate and subtracts
+that mean from the remaining coordinates. Therefore $SE_{11}S^{-1}$ has
+all entries $1/d$, and conjugation amplifies the error by at most $2d$,
+leaving it below $1/d$. This proves strict positivity.
+
+The degrees in $r$ of the three matrices $T_x(A),T_x(G_s^-),T_x(G_s^+)$
+are at most $1,33,21$, since $s^2=r^4$. The coefficients are integral in
+the respective quadratic rings. The two rational pairs therefore admit
+common denominators $2^{35k}$ and $1764\cdot2^{45k+1}$, the latter including
+a factor of two for Hermitian coordinates and $1764$ for $S^{-1}$.
+This completes the proof of Theorem~\ref{thm:fold}.
+
+\begin{remark}\label{rem:recurrence}
+Recurrence matters here. Changing one sign in a paperfolding affects at
+most $2m$ terms of order $m$ in the finite loss on any interval. Thus
+the change in $\log B(I)$ is bounded by $\sum_{m\ge1}8m(256s)^m$,
+preserving extremality.
+Changing a sign on the alternating parity creates ones of $d$ on both
+parities, which rules out membership in $\mathcal P$.
+
+The invariant probabilities of exponent zero are exactly
+those supported on $\mathcal P$. In the common norm
+$f(v)=\sup_w\|A_wv\|$ including the empty word, every product has norm at
+most one. If the infimum over $n$ of the expected log norm divided by $n$
+is zero, each supported word must have norm one. Almost every sequence is
+recurrent, since the events specifying the last occurrence of a fixed word
+at different positions are disjoint translates. The family $\mathcal P$ is
+closed by compactness of directions and centers, with either sign allowed
+at a zero argument. The converse follows from the uniform lower bound.
+\end{remark}
+\section{An infinite computation with three local relations}\label{sec:tables}
+
+We encode an entire computation by pairwise constraints on a sequence.
+The sequence can also carry an output, so one fixed set of rules will
+serve for all inputs.
+
+A table consists of a finite set $B$ of labels, a root set $B_0\subseteq B$,
+three binary relations on $B$, and an output map $o:B\to\mathcal D$ to a
+finite alphabet. A solution is a sequence $(z_j)_{j\ge0}$ satisfying
+\begin{equation}\label{eq:table}
+ z_0\in B_0,\qquad
+ (z_j,z_{j+1})\in R_+,\quad (z_j,z_{2j})\in R_0,\quad
+ (z_j,z_{2j+1})\in R_1\quad(j\ge0).
+\end{equation}
+The task of the matrix construction will be to access $o(z_j)$ at
+unbounded indices $j$ and enforce these pairwise tests.
+
+\begin{lemma}\label{lem:table}
+The possible output sets of tables are exactly the effectively closed
+subsets of $\mathcal D^{\N}$, with effective constructions in both directions.
+Here effectively closed means that the complement is an enumerable union
+of prefix cylinders.
+\end{lemma}
+\begin{proof}
+Given a proposed prefix, enumerate successively longer finite labelings
+and impose all constraints internal to the labeled interval and the given
+outputs. If at some length no labeling works, exclude the prefix. If every
+length works, a finitely branching tree of choices has an infinite branch.
+Dovetailing over prefixes proves the first assertion.
+
+For the converse let $a_j$ be the freely chosen output at cell $j$.
+Row $r$ is $I_r=[2^r,2^{r+1})\cap\Z$. Give each cell a history symbol
+satisfying
+\begin{equation}\label{eq:history}
+             h_{2j}=h_j,\qquad h_{2j+1}=a_j .
+\end{equation}
+Fix $h_0$ arbitrarily. Row $r$ now holds a permutation of the first
+$2^r$ output symbols. Indeed $h_1=a_0$, and the even positions of a
+new row copy the preceding history while the odd ones record the preceding
+outputs. To undo the permutation recursively reorder the even subsequence,
+then append the odd subsequence in order.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1.48cm,y=1.04cm,>=Latex,
+ cell/.style={draw=ink,fill=white,minimum width=9mm,minimum height=5.8mm,inner sep=1pt,font=\small},
+ fresh/.style={cell,fill=pale},copy/.style={->,ink!75},new/.style={->,accent,dashed}]
+\foreach \r/\n in {0/1,1/2,2/4,3/8}{
+ \node[anchor=east,font=\small] at (-.26,-\r) {$I_{\r}$};
+ \pgfmathtruncatemacro{\lastcell}{\n-1}
+ \foreach \i in {0,...,\lastcell}{\coordinate (p\r-\i) at ({(\i+.5)*8/\n},-\r);}}
+\node[cell] (n0-0) at (p0-0) {$a_0$};
+\foreach \i/\j in {0/0,1/1} {\node[cell] (n1-\i) at (p1-\i) {$a_{\j}$};}
+\foreach \i/\j in {0/0,1/2,2/1,3/3} {\node[cell] (n2-\i) at (p2-\i) {$a_{\j}$};}
+\foreach \i/\j in {0/0,1/4,2/2,3/5,4/1,5/6,6/3,7/7} {\ifodd\i\node[fresh] (n3-\i) at (p3-\i) {$a_{\j}$};\else\node[cell] (n3-\i) at (p3-\i) {$a_{\j}$};\fi}
+\foreach \r/\n in {0/1,1/2,2/4}{
+ \pgfmathtruncatemacro{\lastcell}{\n-1}\pgfmathtruncatemacro{\rr}{\r+1}
+ \foreach \i in {0,...,\lastcell}{
+  \pgfmathtruncatemacro{\lft}{2*\i}\pgfmathtruncatemacro{\rgt}{2*\i+1}
+  \draw[copy] (n\r-\i) -- (n\rr-\lft);
+  \draw[new] (n\r-\i) -- (n\rr-\rgt);}}
+\end{tikzpicture}
+\caption{History symbols on the first four rows. A solid edge copies the history
+symbol. A dashed edge writes the parent's current output. On $I_3$ the four
+new symbols are interleaved with the entire previous row.}
+\label{fig:table}
+\end{figure}
+
+A deterministic machine on a one-sided tape reads a tagged copy of the
+history row, with one symbol per tape cell and blanks thereafter. It
+counts the input symbols up to the first blank, recovers their order as
+above, and restarts the forbidden-prefix enumerator for $w$ steps, where
+$w$ is the input length. It halts if any completed word is a prefix of
+the recovered input, including the empty prefix. Otherwise it enters a
+reload state. The first cell has a permanent origin bit and a left move
+there stays put. All these operations take finite time. A two-sided tape,
+if needed, is folded at the origin by storing positions $i$ and $-1-i$
+in cell $i\ge0$ and remembering the active side in the control.
+
+\paragraph{Tape cells as intervals.}
+Use a special root at zero with left child itself and with its right
+child and successor both the initial load site $I_0$. The root output
+is free. Set both row boundary flags on $I_0$. A site in a later row is
+first exactly when it is the left child of a first site, and last exactly
+when it is the right child of a last site. Across row boundaries impose
+no tape comparisons.
+
+Partition each row after $I_0$ into intervals, one per logical tape cell.
+History and output still belong to individual sites.
+Each site carries start and end bits for its interval. Require a start at
+the first site, an end at the last, and equality of the end bit and the
+next start bit within a row. The content of a tape cell is a symbol with
+an optional head state. Store the triple of left, central and right
+contents throughout its interval. Require identical triples inside each
+interval and the overlap $(a,b,c),(b,c,d)$ across a cut. Use a left
+sentinel and a virtual blank on the right. These are horizontal tests.
+A bit constant along the row orders a load. At a head require this bit
+to be one exactly in the reload state. Forbid a halting head. The initial
+site orders a load.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1.38cm,y=1cm,>=Latex,font=\small]
+\foreach \i/\j in {0/2,2/4,4/6,6/7}{
+ \draw[ink,fill=pale] (\i,0) rectangle (\j,.61);
+ \draw[ink,fill=pale] (\i,-1.12) rectangle (\j,-.51);
+ \pgfmathsetmacro{\midpoint}{(\i+\j)/2}
+ \draw[->,ink] (\midpoint,0) -- (\midpoint,-.51);
+}
+\node at (1,.305) {$a$}; \node at (1,-.815) {$a$};
+\node at (3,.305) {$[q,b]$}; \node at (3,-.815) {$b'$};
+\node at (5,.305) {$c$}; \node at (5,-.815) {$[q',c]$};
+\node at (6.5,.305) {$d$}; \node at (6.5,-.815) {$d$};
+\draw[ink] (7,0) rectangle (8,.61) node[midway] {$\square$};
+\draw[ink] (7,-1.12) rectangle (7.5,-.51) node[midway] {$\square$};
+\draw[accent,fill=accent!10] (7.5,-1.12) rectangle (8,-.51) node[midway] {$\square$};
+\draw[->,ink] (7.5,0) -- (7.25,-.51);
+\draw[->,accent] (7.5,0) -- (7.75,-.51);
+\foreach \i in {0,...,8}{\draw[ink] (\i,.61)-- +(0,.095);}
+\foreach \i in {0,...,16}{\draw[ink] ({\i/2},-1.12)-- +(0,-.095);}
+\node[anchor=east] at (-.08,.305) {8 sites};
+\node[anchor=east] at (-.08,-.815) {16 sites};
+\end{tikzpicture}
+\caption{Ticks count table sites. Boxes are tape cells. The head writes
+$b'$ and moves right into state $q'$. The widths $(2,2,2,1,1)$ become
+$(4,4,4,2,1,1)$, leaving a new blank on the right.}
+\label{fig:computation}
+\end{figure}
+
+\paragraph{The two children.}
+On a load from $I_r$ of width $w=2^r$, each site $j$ except the last
+makes its two children one interval with content $h_j$ tagged as input.
+The last site makes two singleton cells, the first carrying its tagged
+input and the second blank. Put the initial head and the origin bit on
+the first input cell, also when $w=1$. Thus $w$ inputs and one blank
+fit in $2w$ sites.
+
+On an ordinary step the new content of a cell is determined by its
+triple. The old head writes at its cell and the new state goes to the
+cell it enters, with the left sentinel enforcing the one-sided rule.
+Both children receive the updated central content. If the parent's
+interval bits are $(l,r)$, the children get $(l,0)$ and $(0,r)$.
+At the last site only, replace this rule by two singletons, retaining the
+updated content on the left and appending a blank on the right. Indeed,
+just after a load the rightmost cell is a singleton blank strictly to
+the right of the head. Its index increases by one at each ordinary step,
+while the head moves by at most one. Thus a new blank is always available.
+
+Each child prescription tests just the parent and that child. Starting
+with the first load, induction gives a unique head and forces exactly
+the successive tape configurations, so the common load bit is determined.
+On any infinite run the load widths tend to infinity. A forbidden prefix
+of length $l$ completed at step $s$ is detected by the first load with
+$w\ge\max(l,s)$. Conversely, if no forbidden prefix occurs, every stage
+reaches a reload and its actual tape triples fill the table. All label
+components range over finite sets and all tests are effective from the
+enumerator.
+\end{proof}
+
+For a co-enumerable $S\subseteq\N_{>0}$ we will use the output set
+\begin{equation}\label{eq:thresholds}
+                  0^\infty\quad\text{and}\quad 0^n1^\infty\quad(n\in S).
+\end{equation}
+A decrease, an initial one, or a first one at a forbidden index is
+witnessed by a finite prefix.
+\section{Reading a table with paperfolding sequences}\label{sec:reader}
+
+A single paperfolding sequence can store one bit at each valuation.
+To compare two entries of a table we need two valuations that can vary
+independently. We obtain them from the lengths of words emitted along a
+path. The main difficulty is that every track can choose its own
+paperfolding shift. Four reference tracks synchronize the two coordinates.
+A fifth lets us compare a table entry with its children.
+
+\begin{lemma}\label{lem:reader}
+For the table \eqref{eq:table}, fix a set
+\(\mathcal C\subseteq(\Z/4\Z)\times B\) of at most \(2^d\) pairs.
+There is an effective directed multigraph on eight vertices. Each edge
+carries an output and one sign word on each of \(6+2d\) tracks. The
+individual lengths lie between \(1\) and \(8\), and their sum is at most
+\(J=26+5d\). There are at most \(8\cdot 2^J\) edges.
+
+Suppose that on a bi-infinite path the concatenation on each track
+belongs to \(\mathcal P\). There are a solution \(z\) of \eqref{eq:table}
+with \((j\bmod4,z_j)\in\mathcal C\) for every \(j\), and a
+\(\theta\in\Z_2\), such that the output at step \(n\) is
+\begin{equation}\label{eq:reader-output}
+                 o\bigl(z_{\lfloor v(n+\theta)/2\rfloor}\bigr)
+                 \qquad(n+\theta\ne0).
+\end{equation}
+Conversely, every such solution is realized with \(\theta=1/3\),
+so that the formula holds at every step.
+\end{lemma}
+
+We can always use all \(4\abs{B}\) pairs. Restricting \(\mathcal C\)
+will save tracks when only certain labels occur in a given residue class.
+
+\begin{proof}
+We give the edge rules together with the reasons for them. Only the
+current vertex and the first signs of the emitted words enter the rules.
+
+\paragraph{The two coordinates.}
+The vertex at step \(n\) is
+\((\phi_n,a_{n-1})\in(\Z/4\Z)\times\{\pm1\}\). The master track emits
+one sign \(x_n\). The new vertex is \((\phi_n+1,a_n)\), where
+\(a_n=a_{n-1}x_n\). Put \(e(0)=(1,0)\), \(e(1)=(0,1)\) and prescribe
+\begin{equation}\label{eq:reader-drift}
+       (\Delta X,\Delta Y)=(2,2)+a_ne(\phi_n\bmod2),
+       \qquad \Delta u=1 .
+\end{equation}
+Five reference tracks, indexed by
+\[
+                      X,\quad X+2Y,\quad Y,\quad Y+2X,\quad Y+2u ,
+\]
+emit words of lengths \(\Delta L\) for their respective indices \(L\).
+Two groups of \(d\) data tracks emit words of lengths \(\Delta X\) and
+\(\Delta Y\), respectively. The largest possible length is eight and
+the total is
+\[
+             3+(4+d)\Delta X+(5+d)\Delta Y\le 26+5d .
+\]
+
+Suppose \(x_n=D_\sigma(u)\) with \(u=n+\theta\), allowing either sign
+at zero. Write \(\phi_n\equiv u+\epsilon\pmod2\) for a fixed
+\(\epsilon\in\{0,1\}\). We construct coordinates in \(\Z_2^2\)
+satisfying \eqref{eq:reader-drift}. For a block of length \(2^k\)
+beginning at \(u=2^kp\), sum the increments after subtracting the
+drift \((2,2)\), and divide by the initial \(a_n\).
+The resulting row vector \(V_k(p\bmod2)\) depends only on the parity
+of \(p\) at fixed \(k\). Indeed, \(V_0(i)=e((i+\epsilon)\bmod2)\)
+and joining two half-blocks gives
+\begin{equation}\label{eq:reader-blocks}
+ \binom{V_{k+1}(0)}{V_{k+1}(1)}
+ =\begin{pmatrix}1&d_k\\1&-d_k\end{pmatrix}
+   \binom{V_k(0)}{V_k(1)},\qquad
+ d_k=\begin{cases}
+ \sigma_0 & k=0,\\
+ \sigma_0\sigma_1 & k=1,\\
+ -\sigma_{k-1}\sigma_k & k\ge2 .
+ \end{cases}
+\end{equation}
+For a block beginning at \(2^{k+1}p\), the ratio of the two initial
+signs \(a\) is the product of the master signs strictly after the
+start through the midpoint. The midpoint contributes
+\(\sigma_k(-1)^p\). The preceding interior contributes \(1\) for
+\(k=0\) and \(\sigma_0\) for \(k=1\). For \(k\ge2\) the unique term
+of valuation \(k-1\) gives \(\sigma_{k-1}\), the two of valuation
+\(k-2\) are opposite, and each lower layer contains a multiple of
+four alternating signs. None of these arguments is zero. This proves
+\eqref{eq:reader-blocks}. The two rows \(2^{-j}V_{2j}(i)\) are signed
+coordinate vectors on distinct axes, and \(2^{-j}V_{2j+1}(i)\) are
+orthogonal rows with both entries in \(\{\pm1\}\).
+
+Let \(\tau_k\) be bit \(k\) of \(u\), counting from zero, and put
+\(b_m=n-[u]_{2^m}\), using least nonnegative residues. Write \(\Delta_i\)
+for the full two-coordinate increment at step \(i\). For \(\ell\ge1\) set
+\begin{equation}\label{eq:reader-coordinates}
+ (X,Y)\equiv\sum_{i=b_{2\ell}}^{n-1}\Delta_i
+ \equiv(2,2)u+\sum_{k<2\ell}\tau_k a_{b_{k+1}}V_k(0)\pmod{2^\ell}.
+\end{equation}
+The second expression splits the prefix into aligned binary blocks.
+Every full aligned block of length \(4^\ell\) sums to zero modulo
+\(2^\ell\) by \eqref{eq:reader-blocks}. Thus the residues are compatible
+and obey \eqref{eq:reader-drift} even across a block boundary.
+
+\paragraph{Independent choice of finite digits.}
+For either fixed value of \(a_n\), \eqref{eq:reader-coordinates} gives
+a bijection for every \(\ell\ge1\),
+\begin{equation}\label{eq:reader-digits}
+          u\bmod 2^{2\ell}\quad\longleftrightarrow\quad
+                         (X,Y)\bmod 2^\ell .
+\end{equation}
+In fact \(a_{b_{k+1}}=a_n\prod_{h=b_{k+1}+1}^{n}x_h\) uses only bits
+through \(\tau_{k+1}\), since no argument in the product is divisible
+by \(2^{k+1}\). At \(k=2\ell-1\) the sign is immaterial modulo
+\(2^\ell\) by row divisibility. With the first \(2j\) bits fixed, the contribution
+of \(\tau_{2j+1}\) to bit \(j\) of the two coordinates is \((1,1)\).
+The bit \(\tau_{2j}\) contributes a coordinate vector directly.
+Among earlier terms only the sign for \(k=2j-1\), if present, can
+change with this bit, adding at most another \((1,1)\) modulo two.
+The drift at this precision is already fixed. Thus the four pairs
+of new bits give four distinct pairs of coordinate bits.
+
+Every residue of \(u\) occurs with both signs \(a_n\). Compare the
+same offset in consecutive blocks of length \(2^{2\ell}\), the first
+starting at \(2^{2\ell}p\) with \(p\) even. The ratio of the two
+signs is the intervening boundary sign \(\sigma_{2\ell}\chi(p+1)\)
+times a factor depending only on the offset and the block parities.
+Taking \(p\equiv0,2\pmod4\) gives both ratios, in particular \(-1\).
+Both choices occur as \(n\) runs through the integers. Consequently
+every finite prescription of coordinate residues with either cumulative
+sign has a witness on the path.
+
+For \(u\ne0\), the first nonzero pair of bits in
+\eqref{eq:reader-coordinates} gives
+\(j=\min(v(X),v(Y))=\lfloor v(u)/2\rfloor\). For signs
+\(\alpha_j,\beta_j\) depending only on \(\sigma,\epsilon,j\), we have
+\begin{equation}\label{eq:reader-types}
+ \begin{array}{c|c|c}
+  (X,Y)/2^j\bmod2 & v(u) & x_n\\ \hline
+  (1,0)&2j&\alpha_j\\
+  (0,1)&2j&-\alpha_j\\
+  (1,1)&2j+1&\beta_j\chi(X/2^j)\chi(Y/2^j)
+ \end{array}
+\end{equation}
+At even depth, bit \(2j+1\) interchanges the two axes and reverses
+the master sign. At odd depth, the drift is divisible by \(2^{j+2}\).
+After division by \(2^j\) the leading row gives two signs with a common
+multiplier. Modulo four, bit \(2j+2\) adds two to one entry and bit
+\(2j+3\) adds two to both. Only the former changes the product of the
+two characters. Thus \(\beta_j\) is \(\sigma_{2j+1}\) times the product
+of the entries of \(2^{-j}V_{2j+1}(0)\). In particular the master sign
+is locally constant in the coordinate plane away from the origin.
+
+\paragraph{Synchronizing the reference tracks.}
+Write \(H_L\) for the first sign on reference track \(L\). Since its
+word lengths are the increments of \(L\), membership in \(\mathcal P\)
+gives \(H_L=D_{w^L}(L-c_L)\) for some directions \(w^L\) and
+center \(c_L\in\Z_2\), with a free sign at a zero argument.
+Set \(x=x_n\), \(p=H_XH_{X+2Y}\), \(q=H_YH_{Y+2X}\). Allow only
+the following three disjoint types of edges,
+\[
+ \begin{array}{c|l}
+  \mathrm A& x=p=1\\
+  \mathrm B& x=-1,\quad q=1\\
+  \mathrm C& p=q=-1,\quad x=H_XH_Y .
+ \end{array}
+\]
+At \(\phi_n=1,3\) require types \(\mathrm A,\mathrm B\), respectively.
+All three types satisfy
+\begin{equation}\label{eq:reader-signs}
+                          x(p-q)=1-pq .
+\end{equation}
+
+Consider the two pairs of lines \(L=c_L\) defining the zeros of
+the arguments in \(p\) and \(q\). Any two lines from different pairs
+have odd determinant. At an intersection of such lines away from the
+origin with no third line present, the master sign and the other two
+references are locally constant. The two vanishing arguments vary
+independently, so all four choices of \(p,q\) occur nearby, contradicting
+\eqref{eq:reader-signs}. Here and below we prescribe only finitely many
+digits off the zero lines and use \eqref{eq:reader-digits}. Thus if
+there are no triple intersections, all four cross intersections would
+have to be the origin, itself a multiple intersection. If three
+lines meet and the fourth misses their intersection, the fourth meets
+the two lines of the opposite pair at distinct simple intersections,
+at least one away from the origin. Hence all four lines meet at one
+point \(O\).
+
+Measure coordinates relative to \(O\) and let \(e_p,e_q\) denote
+the products of the two directions in each pair at layer \(j\).
+For leading bits \((1,0)\) we have \(p=e_p\) and \(q\) can take both
+signs. Indeed, choose the second relative coordinate of valuation
+\(j+3\) and vary its odd part. For \((0,1)\) the roles are reversed.
+For \((1,1)\) we have \(p=-e_p,\ q=-e_q\). If \(O\ne0\), at all
+sufficiently deep layers the master sign is constant, say \(x_*\).
+The first two cases in \eqref{eq:reader-signs} force \(e_p=x_*\)
+and \(e_q=-x_*\), contradicting the third. Thus \(O=0\), and the
+first two rows of \eqref{eq:reader-types} now give \(e_p=e_q=\alpha_j\).
+
+If \(\alpha_j=-1\), fix \(X=2^ja\) with \(a\) odd and take
+\(v(Y)=j+2,j+3\) in turn. The signs \(H_{Y+2X}\) are respectively
+\(-w^{Y+2X}_{j+1}\chi(a)\) and \(w^{Y+2X}_{j+1}\chi(a)\).
+In each case vary the odd part of \(Y\) to obtain \(q=-1\).
+Since \(x=p=-1\), both cases require type \(\mathrm C\), although
+\(H_X\) is fixed and \(H_Y\) changes sign. This is impossible.
+Thus \(\alpha_j=1\) and the two references in each pair have equal
+directions, denoted by \(w^X,w^Y\).
+
+For \(u\ne0\) the three types are now exactly the rows of \eqref{eq:reader-types},
+even if an unused reference has zero argument. Type \(\mathrm C\)
+forces \(\epsilon=0\), since it occurs at even \(u\) and requires
+even \(\phi_n\). Then \(V_0(0)=e(0)\) gives \(\sigma_0=\alpha_0=1\).
+The two odd residues of \(u\) therefore have types \(\mathrm A,\mathrm B\)
+in that order. It follows that \(\phi_n\equiv u\pmod4\) throughout.
+
+\paragraph{A common label at each layer.}
+Fix an injection \(\mathcal C\to\{\pm1\}^d\). Multiply the vectors
+of first signs on the two groups of data tracks by \(H_X,H_Y\),
+respectively, obtaining \(U,T\). Require a valid code whenever a
+vector is read or compared. Type \(\mathrm A\) reads \(U\), type
+\(\mathrm B\) reads \(T\), and type \(\mathrm C\) requires \(U=T\)
+and reads their common value. The edge outputs \(o\) of the label
+read. On type \(\mathrm C\) also require \(H_{Y+2u}=H_Y\). If in
+addition \(\phi_n=2\), require the decoded pair to be \((0,z)\)
+with \(z\in B_0\) and \((z,z)\in R_0\).
+
+On type \(\mathrm C\) the odd parts of \(X,Y\) vary independently
+at every layer \(j\). If a data track had nonzero center, its first
+sign would be constant at all sufficiently deep layers. Multiplication
+by its reference sign would then change that bit with the corresponding
+odd part, contradicting equality with the other group held fixed.
+Thus all data centers vanish. The character factors cancel, so both
+groups encode the same pair \((r_j,z_j)\) whenever their respective
+coordinate has valuation \(j\). The fifth reference also has zero
+center, since otherwise its sign would be constant deep on type
+\(\mathrm C\) while \(H_Y\) varies. There \(v(2u)=2j+2\ge j+2\),
+so its directions are \(w^Y\). At \(\phi_n=2\) on type \(\mathrm C\)
+we have precisely \(j=0\), which gives the root conditions and \(r_0=0\).
+
+\paragraph{Neighbors.}
+On type \(\mathrm A\), if \(H_{Y+2X}\ne H_X\), compare \(U,T\).
+Require the second residue minus the first to be \(1\) or \(2\)
+modulo four, and for difference \(1\) require the ordered labels
+to belong to \(R_+\).
+
+Write \(X=2^ja\) with \(a\) odd and \(k=v(Y)>j\).
+For \(k=j+1\) this comparison always has a witness. Taking
+\(Y=2^{j+1}b\) with \(b+a\equiv2,6\pmod8\) gives opposite signs
+for \(H_{Y+2X}\). For \(k=j+2\) and \(k\ge j+3\) the signs are
+respectively \(-w^Y_{j+1}\chi(a)\) and \(w^Y_{j+1}\chi(a)\).
+If \(w^Y_{j+1}\ne w^X_j\), every finite \(k\ge j+3\) is compared
+with \(j\). The tail residues then lie in
+\(\{r_j+1,r_j+2\}\) modulo four. The only allowed consecutive transition
+within this set is from the first value to the second, impossible for
+three consecutive indices. Thus \(w^Y_{j+1}=w^X_j\) for every \(j\).
+Distances one and two are always tested. Two successive differences
+and their sum all lie in \(\{1,2\}\) modulo four, so both differences
+are one. This proves \(r_j=j\bmod4\) and all the \(R_+\) conditions.
+
+\paragraph{Children.}
+On type \(\mathrm A\), if \(H_Y=x\) and \(H_{Y+2u}=-x\), compare
+\(U,T\). When the second residue equals twice the first plus
+\(i\bmod4\), \(i=0,1\), require the ordered labels to belong to \(R_i\).
+Put \(m=2j=v(u)\). For \(j\ge1\) and \(k=m\), choose the odd part
+of \(Y\) to make \(H_Y=1\). Adding \(2u\) reverses this sign.
+This checks the left child, with the case \(j=0\) already checked
+at the root.
+
+For the right child fix \(a_n\) and \(X=2^j\), and write
+\(Y=2^{m+1}b,\ u=2^ma\) with \(a,b\) odd. Choose \(b\bmod4\)
+to make \(H_Y=1\). If \(b+a\equiv2\pmod4\), choose between \(2,6\)
+modulo eight. Otherwise choose between \(4,12\) modulo sixteen.
+In either case the two choices give opposite signs for \(H_{Y+2u}\).
+These choices are possible despite the dependence of \(a\) on \(b\).
+By \eqref{eq:reader-digits}, bit \(i\) of \(a\) uses the coordinates
+only modulo \(2^{\lfloor(m+i)/2\rfloor+1}\), so it is determined
+before bit \(i\) of \(b\) is chosen. The required finite digits thus
+occur on the path. We have proved all of \eqref{eq:table}, and the
+reading rule gives \eqref{eq:reader-output}.
+
+\paragraph{Realization.}
+Given a solution, take \(\theta=1/3\), \(\phi_n=u\bmod4\) and
+\[
+   \sigma_{2j}=1\quad(j\ge0),\qquad \sigma_1=1,\qquad
+   \sigma_{2j+1}=-1\quad(j\ge1).
+\]
+Choose either initial cumulative sign. In \eqref{eq:reader-blocks}
+we have \(d_{2j+1}=1\), and among the even indices only \(d_2=-1\).
+Two applications of the recurrence give
+\[
+  2^{-j}\binom{V_{2j}(0)}{V_{2j}(1)}
+              =\diag\Bigl(1,\prod_{i<j}d_{2i}\Bigr).
+\]
+Hence \(\alpha_j=1\) and
+\(\beta_j=\sigma_{2j+1}\prod_{i\le j}d_{2i}=1\).
+Use zero centers, all reference directions equal to one and data
+directions at layer \(j\) given by the code of \((j\bmod4,z_j)\).
+Emit consecutive signs starting at each specified argument, choosing
+either sign at a zero. The increments ensure exact concatenation on
+every track.
+
+The three types and the root rule follow from \eqref{eq:reader-types}.
+On type \(\mathrm A\) the neighbor comparison can occur only at
+\(k=j+1,j+2\). For the child comparison, \(k<m\) gives
+\(H_{Y+2u}=H_Y\) and \(k\ge m+3\) gives \(H_{Y+2u}=x\).
+The extra possibility \(k=m+2\) imposes no relation by the residue
+test. These exclusions include \(Y=0\) with \(k=\infty\).
+If \(Y+2X=0\) or \(Y+2u=0\), the corresponding comparison concerns
+an actual neighbor or right child, respectively, so either sign is
+permitted. Every vector used has nonzero coordinate. Finally
+\(n+1/3\) never vanishes, so every output is prescribed.
+
+For each vertex the two master choices fix the lengths, leaving at most
+\(J-1\) signs to enumerate for each choice. Filtering by the stated
+finite rules gives the edge bound and completes the construction.
+\end{proof}
+\section{From the first marked level to one scalar}\label{sec:direct}
+
+\paragraph{Reading the spacing.}
+Use the output set \eqref{eq:thresholds} and the graph of
+Lemma~\ref{lem:reader} with all phase-label pairs. Mark an edge when its
+output is one. Call a path admissible if every concatenated sign sequence
+is a paperfolding. On an admissible two-sided path the zero output gives
+at most one mark. For threshold $n$ the marked positions, up to at most
+one exception, are precisely
+\begin{equation}\label{eq:direct-marks}
+ \{i:v(i+\theta)\ge2n\}=\{i:i\equiv-\theta\pmod{4^n}\}.
+\end{equation}
+Here the valuation condition includes zero. If the marks form a
+two-sided arithmetic progression with step $m$, then $m=4^n$ for some
+$n\in S$. Indeed, two periodic sets differing at finitely many positions
+coincide, by translating by a common period. Conversely every $n\in S$
+gives such a path without exceptions, and the zero output also has an
+unmarked realization. For example, $n=1$ and $\theta=1/3$ give marks
+at $i\equiv1\bmod4$.
+
+\paragraph{A length test.}
+For $0\le t\le1/2$ set $b=1-t^2$ and $P=u\ell$, where
+\[
+ T_c=\begin{pmatrix}1&c\\0&b\end{pmatrix},\quad
+ M=\diag(b,T_t/2,T_1/4),\quad
+ u=(1,0,1,0,1)^T,\quad \ell=(1,2,0,-1,0).
+\]
+Use $M$ for an ordinary edge and $PM$ for a marked one. For $m\ge1$
+let $F_m=\sum_{j=0}^{m-1}b^j$. The upper-right entry of $T_c^m$ is
+$cF_m$, and hence
+\begin{equation}\label{eq:direct-readout}
+ \ell M^mu=b^m+F_m(2t\,2^{-m}-4^{-m})
+       =1-F_m(t-2^{-m})^2=:r_m .
+\end{equation}
+The loss is at most $1-b^m$ when $t\ge 2^{-m}$ and at most
+$m4^{-m}$ otherwise. Thus $0\le r_m\le1$, with equality to one exactly
+when $t=2^{-m}$. Powers of $M$ are uniformly bounded since $F_m\le m$,
+and tend to zero for fixed $t>0$. A word with marks reduces by
+$PM^mP=r_mP$ to two powers of $M$, one $P$ and the product of the
+readouts for all internal gaps. This bounds all clock products uniformly.
+
+\paragraph{Putting the factors together.}
+For each edge $e:p\to q$ let $D_e$ be the tensor product of the positive
+matrices of Theorem~\ref{thm:fold} multiplied along the word emitted on
+each track. Write $E_{qp}$ for a matrix unit on the vertex space and
+$i(e)$ for the mark bit. Form the finite family
+\[
+              F_e(t)=E_{qp}\otimes D_e\otimes P^{i(e)}M .
+\]
+A mismatch makes a product zero. All products are uniformly bounded.
+Every nonempty product is strictly Schur since each track emits a
+nonempty word, and the vertex and clock products have spectral radius at
+most one by boundedness of their powers.
+
+At joint spectral radius one, Lemma~\ref{lem:witness} gives a uniformly
+recurrent edge sequence with all factor norms bounded below. It must
+join, and each emitted sequence is recurrent and extremal by the tensor
+bounds. Thus the path is admissible. For $t>0$ the decay of $M^m$
+bounds all unmarked runs, so marks occur in both directions. If any
+internal gap had $r_m<1$, that fixed marked block would recur and the
+clock norms would tend to zero along expanding intervals. Hence every
+gap has the same length $m$ with $t=2^{-m}$. By \eqref{eq:direct-marks}
+this forces $m=4^n$ with $n\in S$.
+
+Conversely take the path realizing this spacing. Between successive
+marks the clock product $PM^m$ fixes $u$. The vertex product has norm
+one and all track factors have a common positive lower bound. Arbitrarily
+many consecutive blocks therefore exclude strict stability. At zero the
+unmarked realization works since $M$ fixes the first coordinate vector.
+This proves the stated critical set for the family $F_e(t)$.
+
+\paragraph{Two nonnegative affine steps.}
+It remains to remove the negative entry of $P$ and the quadratic term in
+$M$. Put $D=\diag(1,1+t)$ and $T_c^-=\left(\begin{smallmatrix}1&c\\0&1-t\end{smallmatrix}\right)$.
+Factor $M=LK$ with
+\[
+ K=\diag(1-t,T_t^-,T_1^-/3),\qquad
+ L=\diag(1+t,D/2,3D/4).
+\]
+Use coordinates $S_0(s,p,r,h,y)=(s-h-y,p,r,h,y)$ and write
+$\widetilde G=S_0 G S_0^{-1}$. Then $S_0u=(0,0,1,0,1)^T$ and
+$\ell S_0^{-1}=(1,2,0,0,1)$. Only the first rows change in $K,L$, becoming
+\[
+ (1-t,0,0,2/3-t,(1-2t)/3),\qquad
+ (1+t,0,0,1/4+t,(1+t)/4).
+\]
+Consequently $\widetilde K$ and $\widetilde P^{\,i}\widetilde L$ are
+nonnegative and affine on the entire interval.
+
+Write $G=I\otimes\widetilde K$, where the identity includes vertices
+and tracks, and $H_e=E_{qp}\otimes D_e\otimes
+\widetilde P^{\,i(e)}\widetilde L$. Thus $H_eG$ is a common change of
+basis applied to $F_e(t)$. Only $H_e$ depends on the choice of edge.
+
+\paragraph{Two nilpotent generators.}
+Number the edges $1,\ldots,k$. Use $k+3$ copies of the space of $G$,
+named $x_0,\ldots,x_k,y_0,y_1$. The arrows give all nonzero blocks
+of $A$ and $R(t)=B+tC$.
+\[
+ \begin{array}{c|ll}
+ A & x_{i-1}\xrightarrow{I}x_i & y_0\xrightarrow{I}y_1\\[2pt]
+ R(t) & x_i\xrightarrow{H_i}y_0 & y_1\xrightarrow{G}x_0
+ \end{array}
+ \qquad(1\le i\le k).
+\]
+Both matrices are nonnegative and $A^{k+1}=R(t)^2=0$. The first returns
+to $y_1$ are precisely
+\[
+ y_1\xrightarrow{R}x_0\xrightarrow{A^i}x_i
+       \xrightarrow{R}y_0\xrightarrow{A}y_1 ,
+ \qquad\text{of weight }H_iG .
+\]
+Each word determines at most one path from each source. Deleting $y_1$
+leaves an acyclic graph, so a path consists of complete returns and two
+ends of length at most $k+3$ each. With the sum of the block norms the
+operator norm is the maximum path norm over the sources. Hence the bound
+is uniform, and exponential decay of the edge products implies exponential
+decay here since returns have length at most $k+3$. The converse follows
+by concatenating any prescribed returns.
+
+For a nonempty word, its partial map on the blocks has trees feeding
+cycles or terminating. Ordering the blocks accordingly leaves only the
+cycles to check for nonzero spectrum. On a cycle of length $l$ the
+$l$-th power is block diagonal. Each diagonal block is a closed path
+product, hence after cyclic permutation a nonempty product of returns
+to $y_1$. Cyclic permutation preserves nonzero eigenvalues, so every
+such block is strictly Schur.
+
+\paragraph{Undecidability.}
+Number programs of a fixed interpreter by binary indices $10^j1p$
+with $j\ge0$, and let $S$ contain all invalid indices and all indices
+of programs that run forever. Its complement is enumerable. Halting is
+undecidable, since a decider applied to a program on its own code would
+let a program halt exactly when the decider predicts that it runs
+forever. An input can always be included in the program code. Every
+enumerable set reduces to halting by waiting for a specified element.
+Given $p$, choose $j$ large enough that the corresponding index $n$
+has $2^{-4^n}\le\delta$. With the matrices already fixed,
+\[
+        p\text{ halts}\quad\Longleftrightarrow\quad
+        \jsr(A,B+2^{-4^n}C)<1 .
+\]
+The fraction is computable, though its denominator takes $4^n+1$
+binary digits. Conversely, enumerate lengths until the maximum absolute
+row sum over an entire length is below one. All comparisons are rational,
+and \eqref{eq:jsr} makes this search exact. This proves
+Theorem~\ref{thm:direct}.\qed
+
+\section{Formal verification and scope}\label{sec:verification}
+
+The Lean~4 project formulates OP-00162 as the existence of a single
+partial recursive procedure that halts on every binary encoding of a
+nonempty list of rational matrices of common positive order and decides
+whether the joint spectral radius is less than one. The procedure may
+behave arbitrarily on malformed inputs. The declaration
+\texttt{StrictStability.not\_OP00162} proves that no such procedure exists.
+The table omits the namespace \texttt{StrictStability}.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}l>{\ttfamily}l@{}}
+\toprule
+Statement & \normalfont Lean declaration\\
+\midrule
+Theorem~\ref{thm:direct}, critical parameters & structural\_construction\\
+Theorem~\ref{thm:direct}, effective construction & Universal.effective\_construction\\
+Theorem~\ref{thm:direct}, fixed triple & fixed\_complete\\
+Theorem~\ref{thm:fold}, both rational pairs & Fold.paperfolding\_pairs\\
+Lemma~\ref{lem:witness}, recurrent witness & critical\_witness\\
+Lemma~\ref{lem:witness}, periodic constraints & Pattern.critical\_witness\\
+Lemma~\ref{lem:fold-decimation}, decimation & Fold.Form.Tprod\_decimation\\
+Lemma~\ref{lem:fold-fourth}, quartic loss & Fold.Loss.quartic\_period\\
+Lemma~\ref{lem:fold-fourth}, vanishing loss & Fold.Loss.period\_all\_good\\
+Remark~\ref{rem:recurrence}, nonrecurrent example & Fold.nonrecurrent\_extremal\\
+Remark~\ref{rem:recurrence}, measures of exponent zero & Fold.zeroExponent\_pairs\\
+Lemma~\ref{lem:table}, forbidden prefixes & Table.prefix\_program\\
+Lemma~\ref{lem:table}, converse construction & Table.compile\_prefix\\
+Lemma~\ref{lem:reader}, graph and outputs & Reader.reader\_lemma\\
+Section~\ref{sec:direct}, exact spacing test & Clock.readout\_eq\_one\_iff\\
+Section~\ref{sec:direct}, halting reduction & stable\_iff\_halts\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The formal proof distinguishes two uniformity statements in
+Theorem~\ref{thm:direct}. Given the index of a program that halts exactly
+on the complement of $S$, a primitive recursive map writes the entries
+of $A,B,C$ as fractions with positive denominators. The order and the
+exponent $h$ are independent of the index. For the completeness assertion,
+even the matrices are fixed. Lean encodes the program, its input and
+a padding parameter in the index $n$. Sufficient padding places $2^{-4^n}$ in
+$(0,\delta]$ without changing whether the program halts.
+
+The Lean kernel checks the formal declarations. Their correspondence
+with the statements and proofs in the paper requires human review.
+The repository includes a guide to this correspondence, an axiom audit
+and instructions for replaying the proofs.
+
+\paragraph{Contributions and availability.}
+Zecheng Li directed the investigation and specified the questions.
+OpenAI Codex assisted with the mathematical construction, the proofs,
+the Lean implementation, the verification scripts and the exposition.
+This is a preprint. Source and verification materials are available at
+\url{https://github.com/lang1lang1/jsr_independent}.
+
+\begingroup
+\small
+\phantomsection\pdfbookmark[1]{References}{references}
+\begin{thebibliography}{1}
+
+\bibitem{BT99}
+Vincent~D. Blondel and John~N. Tsitsiklis.
+\newblock Three problems on the decidability and complexity of stability.
+\newblock In Vincent~D. Blondel, Eduardo~D. Sontag, M.~Vidyasagar, and Jan~C.
+  Willems, editors, {\em Open Problems in Mathematical Systems and Control
+  Theory}, pages 45--51. Springer, London, 1999.
+\newblock \href {https://doi.org/10.1007/978-1-4471-0807-8_11}
+  {\path{doi:10.1007/978-1-4471-0807-8_11}}.
+
+\bibitem{Downarowicz}
+Tomasz Downarowicz.
+\newblock Survey of odometers and {Toeplitz} flows.
+\newblock In {\em Algebraic and Topological Dynamics}, volume 385 of {\em
+  Contemporary Mathematics}, pages 7--37. American Mathematical Society,
+  Providence, RI, 2005.
+\newblock \href {https://doi.org/10.1090/conm/385/07188}
+  {\path{doi:10.1090/conm/385/07188}}.
+
+\bibitem{JungersBlondel}
+Rapha{\"e}l~M. Jungers and Vincent~D. Blondel.
+\newblock On the finiteness property for rational matrices.
+\newblock {\em Linear Algebra and its Applications}, 428(10):2283--2295, 2008.
+\newblock \href {https://doi.org/10.1016/j.laa.2007.07.007}
+  {\path{doi:10.1016/j.laa.2007.07.007}}.
+
+\bibitem{LagariasWang}
+Jeffrey~C. Lagarias and Yang Wang.
+\newblock The finiteness conjecture for the generalized spectral radius of a
+  set of matrices.
+\newblock {\em Linear Algebra and its Applications}, 214:17--42, 1995.
+\newblock \href {https://doi.org/10.1016/0024-3795(93)00052-2}
+  {\path{doi:10.1016/0024-3795(93)00052-2}}.
+
+\bibitem{RotaStrang}
+Gian-Carlo Rota and W.~Gilbert Strang.
+\newblock A note on the joint spectral radius.
+\newblock {\em Indagationes Mathematicae (Proceedings)}, 63:379--381, 1960.
+\newblock \href {https://doi.org/10.1016/S1385-7258(60)50046-1}
+  {\path{doi:10.1016/S1385-7258(60)50046-1}}.
+
+\bibitem{Shallit}
+Jeffrey Shallit.
+\newblock Runs in paperfolding sequences.
+\newblock {\em Bulletin of the Australian Mathematical Society},
+  113(2):216--230, 2026.
+\newblock \href {https://doi.org/10.1017/S0004972725100440}
+  {\path{doi:10.1017/S0004972725100440}}.
+
+\end{thebibliography}
+\endgroup
+\end{document}

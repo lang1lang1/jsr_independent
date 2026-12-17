@@ -1,0 +1,222 @@
+OP-00162 verification, 2026-12-18 (UTC+08:00)
+
+Lean 4.35.0 (x86_64-unknown-linux-gnu, eb6cafb7290e8bd5f2937522d8d804f58f02bafc)
+Mathlib v4.35.0 (56a005855ea17e0b0958f73ec801ae140b0a1679)
+Entry module: StrictStability
+Conclusion: StrictStability.not_OP00162 : ¬ StrictStability.OP00162
+
+lake build
+Exit 0. Build completed successfully (3306 jobs).
+
+lake env lean audit/Audit.lean
+Exit 0. All 54 reports use only propext, Classical.choice and Quot.sound.
+See axioms.txt for the definitions, theorem statements and axiom reports.
+
+Independent archive build
+The flattened op00162-lean.tar.gz was extracted into a new directory.
+Only .lake/packages was shared with the original build. Lake rebuilt the
+project from source (3306 jobs, exit 0). See archive-build.txt. Running the
+same Audit.lean against the extracted project produced output byte-for-byte
+identical to axioms.txt (cmp, exit 0).
+
+LEAN_NUM_THREADS=2 lake env leanchecker -v StrictStability
+Exit 0. Lean replayed each module's declarations in the kernel
+environment of its imports. The 195 module names below match the complete
+set of Lean source modules in the extracted archive.
+
+replaying StrictStability
+replaying StrictStability.EffectiveConstruction
+replaying StrictStability.FoldExponent
+replaying StrictStability.FoldContractions
+replaying StrictStability.UniversalReader
+replaying StrictStability.FoldSupport
+replaying StrictStability.FoldMean
+replaying StrictStability.FoldFlip
+replaying StrictStability.FoldPotential
+replaying StrictStability.GraphEnumeration
+replaying StrictStability.UniversalGraph
+replaying StrictStability.Assembly
+replaying StrictStability.Placement
+replaying StrictStability.PlacementTests
+replaying StrictStability.PlacementDiagonal
+replaying StrictStability.ReaderSound
+replaying StrictStability.RestrictedReader
+replaying StrictStability.ReaderAdjust
+replaying StrictStability.ReaderNeighbors
+replaying StrictStability.PlacementPath
+replaying StrictStability.ReaderFifth
+replaying StrictStability.PlacementRows
+replaying StrictStability.PlacementAxis
+replaying StrictStability.ReaderLayers
+replaying StrictStability.ReaderClassify
+replaying StrictStability.PlacementFolding
+replaying StrictStability.ReaderTypes
+replaying StrictStability.ReaderOpposite
+replaying StrictStability.PlacementMaster
+replaying StrictStability.ReaderPlane
+replaying StrictStability.FoldAllScales
+replaying StrictStability.ReaderDirections
+replaying StrictStability.FoldIncrements
+replaying StrictStability.ReaderSpots
+replaying StrictStability.ReaderAxisSign
+replaying StrictStability.FoldGermLog
+replaying StrictStability.ReaderLines
+replaying StrictStability.ReaderSimple
+replaying StrictStability.ReaderCrossing
+replaying StrictStability.ReaderReferences
+replaying StrictStability.ReaderConcurrent
+replaying StrictStability.FoldAssemble
+replaying StrictStability.FoldGermLaw
+replaying StrictStability.SignedDenominator
+replaying StrictStability.FoldGermTrace
+replaying StrictStability.ReaderLocal
+replaying StrictStability.DenomHerm
+replaying StrictStability.ReaderOrigin
+replaying StrictStability.PositiveDenominator
+replaying StrictStability.SignedRecognition
+replaying StrictStability.PositiveRecognition
+replaying StrictStability.ReaderRecovery
+replaying StrictStability.ReaderDigits
+replaying StrictStability.SignedBounds
+replaying StrictStability.DenomSym
+replaying StrictStability.DenomMatrix
+replaying StrictStability.SignedSpectrum
+replaying StrictStability.ReaderBits
+replaying StrictStability.ReaderParity
+replaying StrictStability.Signed
+replaying StrictStability.ReaderRetreat
+replaying StrictStability.FoldGermWord
+replaying StrictStability.FoldGermD
+replaying StrictStability.Denom
+replaying StrictStability.ReaderCongruence
+replaying StrictStability.FoldGermRec
+replaying StrictStability.PositiveBounds
+replaying StrictStability.Positive
+replaying StrictStability.PositiveEntries
+replaying StrictStability.ReaderAxes
+replaying StrictStability.ReaderOffsets
+replaying StrictStability.FoldGermKernel
+replaying StrictStability.PositiveRadius
+replaying StrictStability.Quadratic
+replaying StrictStability.EffectiveClock
+replaying StrictStability.UniversalMarks
+replaying StrictStability.ReaderPath
+replaying StrictStability.SignedScalars
+replaying StrictStability.EffectiveEntries
+replaying StrictStability.Symmetric
+replaying StrictStability.ReaderDrift
+replaying StrictStability.Structural
+replaying StrictStability.Selector
+replaying StrictStability.ReaderBlocks
+replaying StrictStability.Hermitian
+replaying StrictStability.StructuralReader
+replaying StrictStability.ReaderBridge
+replaying StrictStability.Direct
+replaying StrictStability.FoldAnalyticCut
+replaying StrictStability.ReaderEmission
+replaying StrictStability.ReaderPaint
+replaying StrictStability.Tracks
+replaying StrictStability.Incidence
+replaying StrictStability.TrackPeriod
+replaying StrictStability.FoldCauchy
+replaying StrictStability.TableCompiler
+replaying StrictStability.FoldGerm
+replaying StrictStability.Emission
+replaying StrictStability.ReaderReduction
+replaying StrictStability.SchurPair
+replaying StrictStability.FoldHolomorphic
+replaying StrictStability.TableAlphabet
+replaying StrictStability.MarkedBounds
+replaying StrictStability.FoldExpansion
+replaying StrictStability.Machine
+replaying StrictStability.FoldCut
+replaying StrictStability.FoldJet
+replaying StrictStability.Centering
+replaying StrictStability.TableUniversal
+replaying StrictStability.FoldTail
+replaying StrictStability.ReaderBare
+replaying StrictStability.CompanionBounds
+replaying StrictStability.MachineFrame
+replaying StrictStability.MarkedPair
+replaying StrictStability.MachineCommands
+replaying StrictStability.ReaderSamples
+replaying StrictStability.MachineLocal
+replaying StrictStability.FoldLayer
+replaying StrictStability.CompanionBoundsCoeff
+replaying StrictStability.Marked
+replaying StrictStability.ReaderMarks
+replaying StrictStability.ClockRealization
+replaying StrictStability.MachineCompile
+replaying StrictStability.FoldFaults
+replaying StrictStability.TableRealization
+replaying StrictStability.FoldRuns
+replaying StrictStability.ClockBounds
+replaying StrictStability.TableFill
+replaying StrictStability.Fold
+replaying StrictStability.TableFrames
+replaying StrictStability.FoldInterval
+replaying StrictStability.FoldBounds
+replaying StrictStability.TableChildren
+replaying StrictStability.TableDisplay
+replaying StrictStability.FoldMajor
+replaying StrictStability.FoldTraces
+replaying StrictStability.Factors
+replaying StrictStability.ClockSpacing
+replaying StrictStability.TableLayout
+replaying StrictStability.FoldCoefficients
+replaying StrictStability.PairRadius
+replaying StrictStability.MachineInput
+replaying StrictStability.SchurPaths
+replaying StrictStability.FoldPeriod
+replaying StrictStability.FoldRatio
+replaying StrictStability.FoldingRadius
+replaying StrictStability.Completeness
+replaying StrictStability.Periodic
+replaying StrictStability.TableRun
+replaying StrictStability.CompletenessSearch
+replaying StrictStability.PairPaths
+replaying StrictStability.Schur
+replaying StrictStability.FoldFourth
+replaying StrictStability.FoldClosed
+replaying StrictStability.CompanionDet
+replaying StrictStability.CompletenessArithmetic
+replaying StrictStability.TableRows
+replaying StrictStability.PairCode
+replaying StrictStability.FoldReverse
+replaying StrictStability.Parallel
+replaying StrictStability.FoldHierarchy
+replaying StrictStability.ReaderCenter
+replaying StrictStability.FoldRealization
+replaying StrictStability.FoldRecurrence
+replaying StrictStability.TableTape
+replaying StrictStability.CompletenessRows
+replaying StrictStability.Weighted
+replaying StrictStability.Switching
+replaying StrictStability.PatternWitness
+replaying StrictStability.CompletenessHard
+replaying StrictStability.TableMachine
+replaying StrictStability.FoldWindows
+replaying StrictStability.Reduction
+replaying StrictStability.Witness
+replaying StrictStability.FoldMatrix
+replaying StrictStability.FoldForms
+replaying StrictStability.Encoding
+replaying StrictStability.Recurrence
+replaying StrictStability.UniversalLanguage
+replaying StrictStability.Problem
+replaying StrictStability.FoldDecimation
+replaying StrictStability.ReaderGraph
+replaying StrictStability.ReaderSynchronized
+replaying StrictStability.TableUniformSearch
+replaying StrictStability.Clock
+replaying StrictStability.TableHistory
+replaying StrictStability.Radius
+replaying StrictStability.Reader
+replaying StrictStability.TableBlocks
+replaying StrictStability.TableSearch
+replaying StrictStability.FoldKernel
+replaying StrictStability.TableThreshold
+replaying StrictStability.Table
+replaying StrictStability.Limit
+replaying StrictStability.Binary
+elapsed 222.677 s

@@ -1,0 +1,267 @@
+def StrictStability.OP00162 : Prop :=
+∃ f,
+  Partrec f ∧
+    ∀ (d k : ℕ) [NeZero d] [inst : NeZero k] (A : Fin k → Square d Fraction),
+      (∀ (l : Fin k) (i j : Fin d), 0 < (A l i j).2.2) →
+        ∃ answer ∈ f (serialize A), answer = true ↔ (radius fun l => Matrix.map (A l) value) < 1
+def StrictStability.StructuralConstruction : Prop :=
+∀ (S : ℕ → Prop), (REPred fun n => ¬S n) → ∃ d, ∃ (_ : NeZero d), ∃ A B C, Structural A B C S
+structure StrictStability.Structural {d : ℕ} (A B C : Square d ℚ) (S : ℕ → Prop) : Prop
+number of parameters: 5
+fields:
+  StrictStability.Structural.nonneg : ∀ (t : ℝ),
+      0 ≤ t → t ≤ 1 / 2 → ∀ (b : Bool) (i j : Fin d), 0 ≤ realPair A B C t b i j
+  StrictStability.Structural.nilpotent : ∃ h, 0 < h ∧ ∀ (t : ℝ), realPair A B C t false ^ h = 0
+  StrictStability.Structural.square_zero : ∀ (t : ℝ), realPair A B C t true ^ 2 = 0
+  StrictStability.Structural.bounded : ∃ P, 1 ≤ P ∧ ∀ (t : ℝ), 0 ≤ t → t ≤ 1 / 2 → ProductBound (realPair A B C t) P
+  StrictStability.Structural.schur : ∀ (t : ℝ),
+      0 ≤ t → t ≤ 1 / 2 → ∀ (w : List Bool), w ≠ [] → StrictlySchur (wordProd (realPair A B C t) w)
+  StrictStability.Structural.critical : ∀ (t : ℝ),
+      0 ≤ t →
+        t ≤ 1 / 2 →
+          jsr (realPair A B C t) ≤ 1 ∧ (jsr (realPair A B C t) = 1 ↔ t = 0 ∨ ∃ n, 0 < n ∧ S n ∧ t = (1 / 2) ^ 4 ^ n)
+constructor:
+  StrictStability.Structural.mk {d : ℕ} {A B C : Square d ℚ} {S : ℕ → Prop}
+    (nonneg : ∀ (t : ℝ), 0 ≤ t → t ≤ 1 / 2 → ∀ (b : Bool) (i j : Fin d), 0 ≤ realPair A B C t b i j)
+    (nilpotent : ∃ h, 0 < h ∧ ∀ (t : ℝ), realPair A B C t false ^ h = 0)
+    (square_zero : ∀ (t : ℝ), realPair A B C t true ^ 2 = 0)
+    (bounded : ∃ P, 1 ≤ P ∧ ∀ (t : ℝ), 0 ≤ t → t ≤ 1 / 2 → ProductBound (realPair A B C t) P)
+    (schur : ∀ (t : ℝ), 0 ≤ t → t ≤ 1 / 2 → ∀ (w : List Bool), w ≠ [] → StrictlySchur (wordProd (realPair A B C t) w))
+    (critical :
+      ∀ (t : ℝ),
+        0 ≤ t →
+          t ≤ 1 / 2 →
+            jsr (realPair A B C t) ≤ 1 ∧
+              (jsr (realPair A B C t) = 1 ↔ t = 0 ∨ ∃ n, 0 < n ∧ S n ∧ t = (1 / 2) ^ 4 ^ n)) :
+    Structural A B C S
+def StrictStability.Universal.Accept : ℕ → ℕ → Prop :=
+fun e n => ¬((Denumerable.ofNat Nat.Partrec.Code e).eval n).Dom
+def StrictStability.StableOn : {d : ℕ} → Square d ℚ → Square d ℚ → Square d ℚ → ℚ → StrictStability.Dyadic → Prop :=
+fun {d} A B C δ x => 0 < dyadicValue x ∧ dyadicValue x ≤ δ ∧ radius (pencil ![A, B] ![0, C] (dyadicValue x)) < 1
+def StrictStability.SigmaOneComplete : (StrictStability.Dyadic → Prop) → Prop :=
+fun Q => REPred Q ∧ ∀ (p : ℕ → Prop), REPred p → ∃ f, Computable f ∧ ∀ (x : ℕ), p x ↔ Q (f x)
+def StrictStability.StrictlySchur.{u_2} : {ι : Type u_2} → [Fintype ι] → Matrix ι ι ℝ → Prop :=
+fun {ι} [Fintype ι] M => spectralRadius ℂ (M.map Complex.ofReal) < 1
+structure StrictStability.Fold.Signed.Properties (k : ℕ) : Prop
+number of parameters: 1
+fields:
+  StrictStability.Fold.Signed.Properties.determinant : ∀ (b : Bool),
+      0 < Matrix.det (Fold.Signed.rational (Fold.Signed.parameter k) b)
+  StrictStability.Fold.Signed.Properties.bounded : ∃ C,
+      0 < C ∧ ProductBound (Fold.Signed.realPair (Fold.Signed.parameter k)) C
+  StrictStability.Fold.Signed.Properties.recurrent : ∀ (x : Fold.Signs),
+      Fold.Repeats x ∧ Extremal (Fold.Signed.realPair (Fold.Signed.parameter k)) x ↔ Fold.Paperfolding x
+  StrictStability.Fold.Signed.Properties.uniform : ∃ c,
+      0 < c ∧
+        ∀ (x : Fold.Signs),
+          Fold.Paperfolding x →
+            ∀ (i : ℤ) (n : ℕ), c ≤ ‖wordProd (Fold.Signed.realPair (Fold.Signed.parameter k)) (block x i n)‖
+  StrictStability.Fold.Signed.Properties.radius : jsr (Fold.Signed.realPair (Fold.Signed.parameter k)) = 1
+  StrictStability.Fold.Signed.Properties.schur : ∀ (w : List Bool),
+      w ≠ [] → StrictlySchur (wordProd (Fold.Signed.realPair (Fold.Signed.parameter k)) w)
+constructor:
+  StrictStability.Fold.Signed.Properties.mk {k : ℕ}
+    (determinant : ∀ (b : Bool), 0 < Matrix.det (Fold.Signed.rational (Fold.Signed.parameter k) b))
+    (bounded : ∃ C, 0 < C ∧ ProductBound (Fold.Signed.realPair (Fold.Signed.parameter k)) C)
+    (recurrent :
+      ∀ (x : Fold.Signs),
+        Fold.Repeats x ∧ Extremal (Fold.Signed.realPair (Fold.Signed.parameter k)) x ↔ Fold.Paperfolding x)
+    (uniform :
+      ∃ c,
+        0 < c ∧
+          ∀ (x : Fold.Signs),
+            Fold.Paperfolding x →
+              ∀ (i : ℤ) (n : ℕ), c ≤ ‖wordProd (Fold.Signed.realPair (Fold.Signed.parameter k)) (block x i n)‖)
+    (radius : jsr (Fold.Signed.realPair (Fold.Signed.parameter k)) = 1)
+    (schur : ∀ (w : List Bool), w ≠ [] → StrictlySchur (wordProd (Fold.Signed.realPair (Fold.Signed.parameter k)) w)) :
+    Fold.Signed.Properties k
+structure StrictStability.Fold.Positive.Family (r : ℝ) : Prop
+number of parameters: 1
+fields:
+  StrictStability.Fold.Positive.Family.rational : ∀ (x : Bool), RationalEntries (Fold.Positive.pair r x)
+  StrictStability.Fold.Positive.Family.positive : ∀ (x : Bool) (i j : Fold.Positive.Space),
+      0 < Fold.Positive.pair r x i j
+  StrictStability.Fold.Positive.Family.determinant : ∀ (x : Bool),
+      (Fold.Positive.pair r x).det = r ^ 8652 ∧ 0 < (Fold.Positive.pair r x).det
+  StrictStability.Fold.Positive.Family.bounded : ∃ C, 0 < C ∧ ProductBound (Fold.Positive.pair r) C
+  StrictStability.Fold.Positive.Family.characterization : ∀ (x : Fold.Signs),
+      Fold.Repeats x ∧ Extremal (Fold.Positive.pair r) x ↔ Fold.Paperfolding x
+  StrictStability.Fold.Positive.Family.uniform : ∃ c,
+      0 < c ∧
+        ∀ (x : Fold.Signs), Fold.Paperfolding x → ∀ (i : ℤ) (n : ℕ), c ≤ ‖wordProd (Fold.Positive.pair r) (block x i n)‖
+  StrictStability.Fold.Positive.Family.radius : jsr (Fold.Positive.pair r) = 1
+  StrictStability.Fold.Positive.Family.schur : ∀ (w : List Bool),
+      w ≠ [] → StrictlySchur (wordProd (Fold.Positive.pair r) w)
+constructor:
+  StrictStability.Fold.Positive.Family.mk {r : ℝ} (rational : ∀ (x : Bool), RationalEntries (Fold.Positive.pair r x))
+    (positive : ∀ (x : Bool) (i j : Fold.Positive.Space), 0 < Fold.Positive.pair r x i j)
+    (determinant : ∀ (x : Bool), (Fold.Positive.pair r x).det = r ^ 8652 ∧ 0 < (Fold.Positive.pair r x).det)
+    (bounded : ∃ C, 0 < C ∧ ProductBound (Fold.Positive.pair r) C)
+    (characterization : ∀ (x : Fold.Signs), Fold.Repeats x ∧ Extremal (Fold.Positive.pair r) x ↔ Fold.Paperfolding x)
+    (uniform :
+      ∃ c,
+        0 < c ∧
+          ∀ (x : Fold.Signs),
+            Fold.Paperfolding x → ∀ (i : ℤ) (n : ℕ), c ≤ ‖wordProd (Fold.Positive.pair r) (block x i n)‖)
+    (radius : jsr (Fold.Positive.pair r) = 1)
+    (schur : ∀ (w : List Bool), w ≠ [] → StrictlySchur (wordProd (Fold.Positive.pair r) w)) : Fold.Positive.Family r
+def StrictStability.Fold.Paperfolding : Fold.Signs → Prop :=
+fun x =>
+  ∃ c,
+    c 0 = 0 ∧
+      ∀ (j : ℕ),
+        (c (j + 1) = c j ∨ c (j + 1) = c j + 2 ^ j) ∧
+          ∀ (k : ℤ), x (c (j + 1) + 2 ^ j * (2 * k + 1)) ≠ x (c (j + 1) + 2 ^ j * (2 * k + 3))
+def StrictStability.Fold.ZeroExponent : {ι : Type} →
+  [Fintype ι] → [DecidableEq ι] → (Bool → Matrix ι ι ℝ) → MeasureTheory.Measure Fold.Signs → Prop :=
+fun {ι} [Fintype ι] [DecidableEq ι] A μ => IsGLB ((fun n => Fold.mean A μ n / ↑n) '' Set.Ici 1) 0
+StrictStability.not_OP00162 : ¬OP00162
+StrictStability.structural_construction : StructuralConstruction
+StrictStability.Universal.effective_construction :
+  ∃ d h,
+    ∃ (_ : NeZero d),
+      ∃ M,
+        0 < h ∧
+          (Primrec fun e => serialize (M e)) ∧
+            (∀ (e : ℕ) (l : Fin 3) (i j : Fin d), 0 < (M e l i j).2.2) ∧
+              ∀ (e : ℕ),
+                have A := Matrix.map (M e 0) value;
+                have B := Matrix.map (M e 1) value;
+                have C := Matrix.map (M e 2) value;
+                Structural A B C (Universal.Accept e) ∧ ∀ (t : ℝ), realPair A B C t false ^ h = 0
+StrictStability.fixed_complete :
+  ∃ d,
+    ∃ (_ : NeZero d),
+      ∃ A B C, Structural A B C diverges ∧ ∀ (δ : ℚ), 0 < δ → δ ≤ 1 / 2 → SigmaOneComplete (StableOn A B C δ)
+StrictStability.stable_iff_switching.{u_1, u_2} {α : Type u_1} {ι : Type u_2} [Fintype ι] [DecidableEq ι]
+  (A : α → Matrix ι ι ℝ) [Fintype α] [Nonempty α] :
+  jsr A < 1 ↔ ∀ (σ : ℕ → α) (v : EuclideanSpace ℝ ι), Filter.Tendsto (switchedState A σ v) Filter.atTop (nhds 0)
+StrictStability.Fold.paperfolding_pairs (k : ℕ) (hk : 100 ≤ k) :
+  Fold.Signed.Properties k ∧ Fold.Positive.Family (1 / 2 ^ k)
+StrictStability.Fold.Signed.denominator (k : ℕ) (x : Bool) (i j : Fin 126) :
+  ∃ z, 2 ^ (35 * k) * Fold.Signed.rational (1 / 2 ^ k) x i j = ↑z
+StrictStability.Fold.Positive.denominator (k : ℕ) (x : Bool) (i j : Fold.Positive.Space) :
+  ∃ z, 1764 * 2 ^ (45 * k + 1) * Fold.Positive.pair (1 / 2 ^ k) x i j = ↑z
+StrictStability.critical_witness.{u_1, u_2} {α : Type u_1} {ι : Type u_2} [Fintype ι] [DecidableEq ι]
+  (A : α → Matrix ι ι ℝ) [Fintype α] [Nonempty α] {D : ℝ} (hd : 1 ≤ D) (hb : ProductBound A D) (h : jsr A = 1) :
+  ∃ x, (∀ (i : ℤ) (n : ℕ), 1 / D ^ 2 ≤ ‖wordProd A (block x i n)‖) ∧ UniformlyRecurrent x
+StrictStability.Pattern.critical_witness.{u_1, u_2} {α : Type u_1} {ι : Type u_2} {k : ℕ} (I : Fin k → Set α) [NeZero k]
+  [Fintype ι] [DecidableEq ι] (A : α → Matrix ι ι ℝ) [(j : Fin k) → Fintype ↑(I j)] [∀ (j : Fin k), Nonempty ↑(I j)]
+  {D : ℝ} (hd : 1 ≤ D) (hb : ProductBound A D) (h : jsr (Pattern.family I A) = 1) :
+  ∃ y,
+    (∀ (i : ℤ) (j : Fin k), y (↑k * i + ↑↑j) ∈ I j) ∧
+      UniformlyRecurrent y ∧ ∀ (i : ℤ) (n : ℕ), 1 / D ^ 2 ≤ ‖wordProd A (block y i n)‖
+StrictStability.Pattern.critical_of_periods.{u_1, u_2} {α : Type u_1} {ι : Type u_2} {k : ℕ} (I : Fin k → Set α)
+  [Fintype ι] [DecidableEq ι] (A : α → Matrix ι ι ℝ) [(j : Fin k) → Fintype ↑(I j)] [∀ (j : Fin k), Nonempty ↑(I j)]
+  {D c : ℝ} (hd : 1 ≤ D) (hb : ProductBound A D) (hc : 0 < c)
+  (hl : ∀ (N : ℕ), ∃ w, N ≤ w.length ∧ c ≤ ‖wordProd A (List.flatMap (Pattern.letters I) w)‖) :
+  jsr (Pattern.family I A) = 1
+StrictStability.Fold.Form.Tprod_decimation.{u_1} {K : Type u_1} [Field K] (f : Fold.Form K) (r : K) {x y : ℕ → K}
+  {ε : K} (hε : ε ^ 2 = 1) (hx : ∀ (i : ℕ), x i ^ 2 = 1) (hodd : ∀ (i : ℕ), x (2 * i + 1) = ε * (-1) ^ i)
+  (heven : ∀ (i : ℕ), x (2 * i) = y i) (m : ℕ) : f.Tprod r x (2 * m + 1) 0 0 = f.bar.Tprod (r ^ 2) y m 0 0
+StrictStability.Fold.Loss.quartic_period {x : Fold.Loss.Word} {p : ℕ} (hx : ∀ (i : ℕ), x (p + i) = x i) (pos : Bool)
+  {s : ℝ} (hs : 0 ≤ s) (hs' : s ≤ 1 / 2 ^ 200) :
+  2 * s ^ 4 * ↑(∑ i ∈ Finset.range p, Fold.Loss.defect x i) ≤
+    ∑ i ∈ Finset.range p, Fold.Loss.polynomial pos x (Fold.Loss.coeff3 pos x) (Fold.Loss.coeff4 pos x) s i
+StrictStability.Fold.Loss.period_all_good {x : Fold.Loss.Word} {p : ℕ} {pos : Bool} {u v : ℕ → ℤ}
+  (hx : ∀ (i : ℕ), x (p + i) = x i) (h : Fold.Loss.Coefficients pos x u v) (hg : ∀ (i : ℕ), Fold.Loss.defect x i = 0)
+  (s : ℝ) : ∑ i ∈ Finset.range p, Fold.Loss.polynomial pos x u v s i = 0
+StrictStability.Fold.nonrecurrent_extremal :
+  ∃ y,
+    ¬Fold.Paperfolding y ∧
+      ¬Fold.Repeats y ∧
+        ∀ (k : ℕ),
+          100 ≤ k →
+            Extremal (Fold.Signed.realPair (Fold.Signed.parameter k)) y ∧ Extremal (Fold.Positive.pair (1 / 2 ^ k)) y
+StrictStability.Fold.zeroExponent_pairs (k : ℕ) (hk : 100 ≤ k) (μ : MeasureTheory.Measure Fold.Signs)
+  [MeasureTheory.IsProbabilityMeasure μ] (h : MeasureTheory.MeasurePreserving Fold.shiftOne μ μ) :
+  (Fold.ZeroExponent (Fold.Signed.realPair (Fold.Signed.parameter k)) μ ↔ μ.support ⊆ {x | Fold.Paperfolding x}) ∧
+    (Fold.ZeroExponent (Fold.Positive.pair (1 / 2 ^ k)) μ ↔ μ.support ⊆ {x | Fold.Paperfolding x})
+StrictStability.Table.effectively_closed {B D : Type} [Primcodable B] [Primcodable D] [Finite B] [Finite D]
+  (T : Table B D) : ∃ bad, REPred bad ∧ ∀ (a : ℕ → D), T.Produces a ↔ ∀ (n : ℕ), ¬bad (List.ofFn fun i => a ↑i)
+StrictStability.Table.Tape.realize {D : Type} [Primcodable D] [Finite D] (blank : D) {bad : List D → Prop}
+  (hb : REPred bad) :
+  ∃ B, ∃ (_ : Finite B), ∃ T, ∀ (a : ℕ → D), T.Produces a ↔ ∀ (l : ℕ), ¬bad (List.ofFn fun i => a ↑i)
+StrictStability.Table.uniform_forbidden_re {D : Type} [Primcodable D] (blank : D) :
+  REPred fun x => ¬x.1.table.Extends x.2
+StrictStability.Table.prefix_program {D : Type} [Primcodable D] (blank : D) :
+  ∃ index,
+    Primrec index ∧
+      ∀ (p : Table.Description D) (w : List D),
+        ¬p.table.Extends w ↔ ((Denumerable.ofNat Nat.Partrec.Code (index p)).eval (Encodable.encode w)).Dom
+StrictStability.Table.compile_prefix {D : Type} [Primcodable D] [Finite D] (blank : D) :
+  ∃ compile,
+    Primrec compile ∧
+      ∀ (e : ℕ) (a : ℕ → D),
+        (compile e).table.Produces a ↔
+          ∀ (n : ℕ), ¬((Denumerable.ofNat Nat.Partrec.Code e).eval (Encodable.encode (List.ofFn fun i => a ↑i))).Dom
+StrictStability.Reader.reader_lemma {B D : Type} {d : ℕ} (T : Table B D) (C : Set (Reader.Phase × B)) [Fintype ↑C]
+  (h : Fintype.card ↑C ≤ 2 ^ d) :
+  ∃ read,
+    Reader.ReaderGraph T C read ∧
+      Fintype.card Reader.Vertex = 8 ∧
+        Fintype.card (Option (Reader.Track d)) = 6 + 2 * d ∧
+          Nat.card (Reader.Edge T read) ≤ 8 * 2 ^ (26 + 5 * d) ∧
+            (∀ (e : Reader.Edge T read) (i : Option (Reader.Track d)),
+                1 ≤ (Reader.emit i ↑e).length ∧ (Reader.emit i ↑e).length ≤ 8) ∧
+              ∀ (e : Reader.Edge T read), ∑ i, (Reader.emit i ↑e).length ≤ 26 + 5 * d
+StrictStability.Reader.readBook_graph {B D : Type} {d : ℕ} (T : Table B D) (book : List (Reader.Phase × B))
+  (h : book.length ≤ 2 ^ d) : Reader.ReaderGraph T {a | a ∈ book} (Reader.readBook book)
+StrictStability.Reader.enumerateEdges_spec {B D : Type} {d : ℕ} (T : Table B D)
+  (read : (Fin d → Bool) → Option (Reader.Phase × B)) [DecidableEq B] [DecidablePred T.root] [DecidableRel T.next]
+  [DecidableRel T.left] [DecidableRel T.right] (e : Reader.RawEdge d) (a : Reader.Phase × B) :
+  (e, a) ∈ Reader.enumerateEdges T read ↔ ∃ x, ↑x = e ∧ Reader.label T read x = a
+'StrictStability.not_OP00162' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.structural_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Universal.effective_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.fixed_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.stable_iff_switching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Fold.paperfolding_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Fold.Signed.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Fold.Positive.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.critical_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Pattern.critical_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Pattern.critical_of_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Fold.Form.Tprod_decimation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Fold.Loss.quartic_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Fold.Loss.period_all_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Fold.nonrecurrent_extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Fold.zeroExponent_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Table.effectively_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Table.Tape.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Table.uniform_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Table.uniform_forbidden_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Table.prefix_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Table.universal_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Table.compile_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Reader.reader_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Reader.readBook_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Reader.enumerateEdges_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.tendsto_jsr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.tendsto_max_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.radius_eq_of_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.binary_round_trip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.primrec_writeInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.value_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.instances_primrec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.instances_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.complement_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.stable_iff_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.no_algorithm_of_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.negative_of_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Clock.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Clock.readout_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Clock.reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Clock.readout_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Clock.readout_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Clock.change_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Clock.factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Clock.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Clock.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Fold.Signed.det_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Fold.Positive.det_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Fold.Paperfolding.uniformlyRecurrent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Fold.flip_extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Fold.isClosed_paperfolding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Fold.ae_repeats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.symbolic_reader' depends on axioms: [propext, Classical.choice, Quot.sound]
