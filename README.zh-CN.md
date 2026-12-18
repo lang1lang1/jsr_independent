@@ -2,7 +2,9 @@
 
 **李泽成** · 中国地质大学（北京） · [li_zecheng@email.cugb.edu.cn](mailto:li_zecheng@email.cugb.edu.cn)
 
-**预印本** · [论文 PDF](paper/main.pdf) · [LaTeX 源码](paper/main.tex) · [English](README.md) · [论文与 Lean 对照](audit/README.md) · [验证记录](audit/replay.txt)
+**预印本** · [Zenodo](https://zenodo.org/records/25365620) · 2026 年 12 月 18 日 · [DOI 10.5281/zenodo.25365620](https://doi.org/10.5281/zenodo.25365620)
+
+[论文 PDF](paper/main.pdf) · [LaTeX 源码](paper/main.tex) · [English](README.md) · [论文与 Lean 对照](audit/README.md) · [验证记录](audit/replay.txt)
 
 给定有限个同阶有理矩阵，能否用一个算法判定它们的联合谱半径是否严格小于一？本文对 [OP-00162](https://clopen.solutions/OP-00162/) 给出否定答案。定理 1 固定三个有理矩阵 $A,B,C$，输入只有一个正的二进有理数 $t\le 1/2$。两个生成元 $A$ 和 $B+tC$ 都是非负幂零矩阵。每一种周期切换律都稳定，但不存在算法判定是否**所有**切换律都稳定。
 
@@ -38,7 +40,7 @@ $$
 
 ## 复现形式化验证
 
-安装 Git 和 [Elan](https://github.com/leanprover/elan) 后，在仓库根目录执行：
+[源码快照 `e474b5c`](https://github.com/lang1lang1/jsr_independent/tree/e474b5cd48e00cbbf39df7e2f68a68cb203cb7cb) 包含 Zenodo 发布的论文 PDF 和对应的 Lean 证明。安装 Git 和 [Elan](https://github.com/leanprover/elan) 后，在仓库根目录执行：
 
 ```sh
 lake exe cache get

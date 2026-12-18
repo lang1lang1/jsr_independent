@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the preprint when referring to the paper or its Lean verification."
+message: "Please cite the Zenodo preprint when referring to the paper or its Lean verification."
 type: software
 title: "Lean 4 verification of Strict Stability of Two Nonnegative Rational Matrices in Fixed Dimension"
 authors:
@@ -16,5 +16,10 @@ preferred-citation:
     - family-names: Li
       given-names: Zecheng
       affiliation: "China University of Geosciences (Beijing)"
+  publisher:
+    name: Zenodo
   year: 2026
-  url: "https://github.com/lang1lang1/jsr_independent/blob/main/paper/main.pdf"
+  month: 12
+  date-published: "2026-12-18"
+  doi: "10.5281/zenodo.25365620"
+  url: "https://doi.org/10.5281/zenodo.25365620"

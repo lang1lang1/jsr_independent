@@ -2,7 +2,9 @@
 
 **Zecheng Li** · China University of Geosciences (Beijing) · [li_zecheng@email.cugb.edu.cn](mailto:li_zecheng@email.cugb.edu.cn)
 
-**Preprint** · [PDF](paper/main.pdf) · [LaTeX](paper/main.tex) · [中文导读](README.zh-CN.md) · [Paper to Lean](audit/README.md) · [Verification record](audit/replay.txt)
+**Preprint** · [Zenodo](https://zenodo.org/records/25365620) · 18 December 2026 · [DOI 10.5281/zenodo.25365620](https://doi.org/10.5281/zenodo.25365620)
+
+[PDF](paper/main.pdf) · [LaTeX](paper/main.tex) · [中文导读](README.zh-CN.md) · [Paper to Lean](audit/README.md) · [Verification record](audit/replay.txt)
 
 Can an algorithm decide whether a finite list of rational matrices has joint spectral radius strictly less than one? The answer to [OP-00162](https://clopen.solutions/OP-00162/) is **no**. Theorem 1 fixes three rational matrices $A,B,C$. The only input is a positive dyadic number $t\le 1/2$. Both $A$ and $B+tC$ are nonnegative and nilpotent. Every periodic switching law is stable, yet no algorithm decides whether **all** switching laws are stable.
 
@@ -38,7 +40,7 @@ Theorem 2 gives a rational pair of order 126 and a strictly positive rational pa
 
 ## Reproduce the verification
 
-Install Git and [Elan](https://github.com/leanprover/elan). From the repository root, run:
+The [source snapshot `e474b5c`](https://github.com/lang1lang1/jsr_independent/tree/e474b5cd48e00cbbf39df7e2f68a68cb203cb7cb) contains the PDF deposited on Zenodo and the corresponding Lean proofs. Install Git and [Elan](https://github.com/leanprover/elan). From the repository root, run:
 
 ```sh
 lake exe cache get
